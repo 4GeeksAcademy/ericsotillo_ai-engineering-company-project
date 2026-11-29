@@ -13,7 +13,28 @@ Visual identity for every Nexova application. The public website is the first on
 
 ## 2. Logo
 
-**To be confirmed** (task T-02 of the website plan): symbol and wordmark in SVG (Scalable Vector Graphics), master files in `docs/brand/logo/`.
+**Idea**: an "N" whose right stem is a person, with a golden head. The company and the professional live in the same letter, as in Nexova's work: connecting companies with talent. Its diagonal carries the aurora gradient of the brand.
+
+### 2.1 Pieces
+
+Master files in SVG (Scalable Vector Graphics), in [logo/](logo/). The wordmark is outlined (Geist SemiBold, tracking −3.5%), so it never depends on an installed font.
+
+| File | Piece | Use |
+| --- | --- | --- |
+| [nexova-logo-dark.svg](logo/nexova-logo-dark.svg) | Symbol + wordmark | Default: website header and dark surfaces |
+| [nexova-logo-light.svg](logo/nexova-logo-light.svg) | Symbol + wordmark | White or light backgrounds: documents, presentations |
+| [nexova-symbol-dark.svg](logo/nexova-symbol-dark.svg) | Symbol | Large brand moments on dark backgrounds |
+| [nexova-symbol-light.svg](logo/nexova-symbol-light.svg) | Symbol | Large brand moments on light backgrounds |
+| [nexova-icon.svg](logo/nexova-icon.svg) | Symbol inside the aurora tile | Favicon, app icon, social media avatar |
+
+The light versions use darker gradient stops (`#0D9488` → `#2563EB` → `#D97706`), because the dark-theme stops disappear on white.
+
+### 2.2 Rules
+
+- **Clear space**: at least one quarter of the symbol's height on every side.
+- **Minimum size**: the horizontal logo 28px high; the symbol 24px. Below 24px, and always for favicons, use the icon (checked at 16px).
+- **Background**: dark versions on `ink-950`, `ink-900`, `ink-800` or dark photos with an overlay; light versions on white or light surfaces; the icon on any background.
+- **Never**: change or reorder the gradient colours, use a dark version on a light background, stretch or rotate the logo, add outlines, shadows or glows, retype the wordmark with live text, or place it on a busy image without an overlay.
 
 ## 3. Colour
 

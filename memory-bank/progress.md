@@ -1,6 +1,6 @@
 # Progress: Nexova Solutions
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 ## Done
 
@@ -21,8 +21,8 @@ Last updated: 2026-11-29
 - Iteration briefing in [nexova-BRIEFING.en.md](../docs/content/web/nexova-BRIEFING.en.md) (Spanish translation: [nexova-BRIEFING.es.md](../docs/content/web/nexova-BRIEFING.es.md)).
 - Scope: landing page and talent registration form with validation, in Spanish and English, in `uis/website/`. Technical decisions in [techContext.md](techContext.md), section 5.
 - Specification, plan and tasks approved: [docs/content/web/plans/](../docs/content/web/plans/spec.md). Tooling ready: Tailwind CSS build in `uis/website/`.
-- Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)).
-- Next task: T-02 (logo).
+- Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)); T-02 (logo: symbol, horizontal logo and icon in [docs/brand/logo/](../docs/brand/logo/)).
+- Next task: T-03 (service icons and favicon).
 
 ## Next
 

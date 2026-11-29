@@ -5,7 +5,7 @@ This folder holds Nexova's **brand identity**: the guide every application follo
 - **Main purpose**: one source for the visual identity (logo, colours, typography, effects, imagery and voice), shared by the public website and any future application.
 - **Contents**:
   - [brand-identity.md](brand-identity.md): the brand guide, with colour tokens and their verified contrast.
-  - `logo/`: master files of the logo, once approved.
+  - [logo/](logo/): master SVG files of the logo (horizontal logo, symbol and icon, in dark and light versions).
 - **Rules**:
   - Applications copy the files they need into their own folder (for example, `uis/website/img/`) and never edit those copies; changes start here.
   - Any change to a colour must keep the contrast table of the guide valid.
