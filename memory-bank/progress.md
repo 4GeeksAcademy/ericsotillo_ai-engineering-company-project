@@ -1,6 +1,6 @@
 # Progress: Nexova Solutions
 
-Last updated: 2026-11-20
+Last updated: 2026-11-29
 
 ## Done
 
@@ -16,11 +16,14 @@ Last updated: 2026-11-20
 
 ## In progress
 
-None. The next iteration has not started.
+**Public website (Milestone 2)**: started.
+
+- Iteration briefing in [nexova-BRIEFING.en.md](../docs/content/web/nexova-BRIEFING.en.md) (Spanish translation: [nexova-BRIEFING.es.md](../docs/content/web/nexova-BRIEFING.es.md)).
+- Scope: landing page and talent registration form with validation, in Spanish and English, in `uis/website/`. Technical decisions in [techContext.md](techContext.md), section 5.
 
 ## Next
 
-- Upcoming iterations planned, according to [README.md](../README.md): Web, Programming, Backend, Telemetry, RAG (Retrieval-Augmented Generation), Agents, Workflows and Real time. The scope of each one will be defined when it starts.
+- Upcoming iterations planned, according to [README.md](../README.md): Programming, Backend, Telemetry, RAG (Retrieval-Augmented Generation), Agents, Workflows and Real time. The scope of each one will be defined when it starts.
 
 ## Problems / blockers
 

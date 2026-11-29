@@ -17,7 +17,7 @@ Source: [BRIEFING.md](../BRIEFING.md) › How the company is organised and › T
 Sources: [devcontainer.json](../.devcontainer/devcontainer.json), [post-create.sh](../.devcontainer/post-create.sh), [README.md](../README.md) › How to start.
 
 - **Exists**: Codespaces-ready devcontainer, image `devcontainers/universal:2`, user `codespace`, host Docker socket mounted.
-- **Exists**: forwarded ports 3000, 8000 and 5678. **To be confirmed**: no file documents what each one is for.
+- **Exists**: forwarded ports 3000, 8000 and 5678. Port 3000 serves the public website ([uis/website/README.md](../uis/website/README.md) › Commands). **To be confirmed**: no file documents what 8000 and 5678 are for.
 - **Exists**: `post-create.sh` enables Corepack and `pnpm@latest`, installs `uv` and runs `uv sync`.
 - **To be confirmed**: `uv sync` needs a `pyproject.toml` and the repository has none.
 
@@ -30,6 +30,7 @@ Sources: [devcontainer.json](../.devcontainer/devcontainer.json), [post-create.s
 | uv (Python manager)                   | Exists (installed)                         | [post-create.sh](../.devcontainer/post-create.sh)                                                                           |
 | pnpm (JavaScript/TypeScript manager)  | Exists (installed); no root workspace      | [post-create.sh](../.devcontainer/post-create.sh); [README.md](../README.md) › Current status of the template               |
 | `@repo/shared-types`                  | Exists                                     | [package.json](../packages/shared/package.json)                                                                             |
+| Tailwind CSS 4.3.5 and its command-line tool (`@repo/website`) | Exists (development dependencies, own pnpm workspace) | [package.json](../uis/website/package.json)                                                              |
 | FastAPI, n8n                          | Template suggestion                        | [README.md](../README.md) › services/, › workflows/                                                                         |
 | `docker-compose.yml`                  | Template suggestion (does not exist)       | [README.md](../README.md) › Root files                                                                                      |
 
@@ -41,7 +42,7 @@ Source: [README.md](../README.md) › Folder guide and the actual contents of th
 
 | Path             | What goes there                                     | Status                                                     |
 | ---------------- | --------------------------------------------------- | ---------------------------------------------------------- |
-| `uis/website`    | Public website                                      | not created                                                |
+| `uis/website`    | Public website                                      | exists (build setup only, no pages yet)                    |
 | `uis/backoffice` | Internal administration application                 | not created                                                |
 | `services/`      | APIs and workers                                     | template README only                                       |
 | `agents/`        | One agent per subfolder                             | exists (only template `_template/` and `tools/`)           |
@@ -58,6 +59,11 @@ Note: `skills/` (template) is for skills of Nexova's AI product; the coding agen
 - **Naming convention**: kebab-case for new files (rules, skills, docs); snake_case for Python code (PEP 8); UPPERCASE for root meta files (`README.md`, `AGENTS.md`, `BRIEFING.md`). Spanish translations use the `.es.md` suffix (`BRIEFING.es.md`, `projectbrief.es.md`). Exception: the memory bank keeps its canonical names (`projectbrief.md`, `techContext.md`, `progress.md`) · Each convention follows its ecosystem's standard; the memory bank names are a project requirement · 2026-11-20.
 - **Coding agent in neutral paths**: `AGENTS.md` and `.agents/` (rules, skills); no files specific to a particular tool are versioned · `AGENTS.md` is an open standard, the project requires `.agents/` and the repository is not tied to a vendor · 2026-11-20.
 - **Language**: the files the agent reads (`AGENTS.md`, `memory-bank/`, `.agents/`) are in English and are the source of truth. Only stable files have a `.es.md` translation, for the team to read; if they differ, English prevails · A single source for the agent, consistent with `BRIEFING.md`, and fewer tokens · 2026-11-20.
+- **Iteration briefings in `docs/content/<topic>/`**, kept as received ([docs/content/README.md](../docs/content/README.md)) · One place to store the briefing of each iteration · 2026-11-29.
+- **Public website in `uis/website/`** · Folder structure already defined in the repository ([AGENTS.md](../AGENTS.md) › Where things go and section 4) · 2026-11-29.
+- **Website languages**: Spanish as the base language and a complete English version, as twin static pages (`uis/website/en/`) with a language switcher · Nexova also operates in the United States · 2026-11-29.
+- **Tailwind CSS v4 through its command-line tool, not the content delivery network (CDN)**; the generated `css/styles.css` is versioned · Better PageSpeed results; the versioned stylesheet lets the site run with `npx http-server` without a build step · 2026-11-29.
+- **Third-party agent skills versioned in `.agents/skills/`** (`web-design-guidelines`, `better-accessibility`), copied from a reviewed, pinned commit and listed with their source in [AGENTS.md](../AGENTS.md) › Rules and skills · So other developers use them and know which skills the project relies on · 2026-11-29.
 
 ## 6. Technical constraints
 
