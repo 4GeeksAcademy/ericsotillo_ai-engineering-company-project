@@ -23,7 +23,8 @@ Last updated: 2026-11-30
 - Specification, plan and tasks approved: [docs/content/web/plans/](../docs/content/web/plans/spec.md). Tooling ready: Tailwind CSS build in `uis/website/`.
 - Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)); T-02 (logo: symbol, horizontal logo and icon in [docs/brand/logo/](../docs/brand/logo/)); T-03 (service icons in [docs/brand/icons/](../docs/brand/icons/); the logo icon is the favicon); T-04 (two licensed photos in [docs/brand/photos/](../docs/brand/photos/), for the talent and services sections).
 - Specification updated with a light/dark theme switch (developer request, approved 2026-11-30); T-37 (light palette and role-based tokens in the brand guide) completed.
-- Next task: T-05 (theme tokens, fonts and aurora in `src/input.css`).
+- T-05 completed: role colour tokens for both themes, self-hosted fonts with their licences, aurora, grid and gradient-text utilities in `uis/website/src/input.css`. Phase 1 (brand and design system) is complete.
+- Next task: T-06 (landing page head).
 
 ## Next
 
