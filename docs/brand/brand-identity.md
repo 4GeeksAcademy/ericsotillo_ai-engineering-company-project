@@ -114,7 +114,15 @@ Each effect has a job; none is used just to decorate.
 
 ## 7. Iconography
 
-Outline icons, 1.5–2px stroke, rounded caps and joins, drawn in SVG, in `aqua` or `fg-soft`. One style across all applications; no emoji.
+Outline icons on a 24px grid, 1.75 stroke, rounded caps and joins, drawn in SVG, in `aqua` or `fg-soft`. One style across all applications; no emoji. Icons use `currentColor`, so each application colours them with its own styles; decorative icons carry `aria-hidden="true"`.
+
+| File | Meaning |
+| --- | --- |
+| [service-headhunting.svg](icons/service-headhunting.svg) | Executive headhunting: a magnifying glass with a person inside |
+| [service-support.svg](icons/service-support.svg) | Customer support outsourcing: a headset with a microphone |
+| [service-training.svg](icons/service-training.svg) | Corporate training: a presentation board with a rising line |
+
+The favicon is the logo icon, [nexova-icon.svg](logo/nexova-icon.svg).
 
 ## 8. Imagery
 
