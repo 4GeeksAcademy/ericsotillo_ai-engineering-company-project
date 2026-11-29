@@ -132,6 +132,10 @@ The favicon is the logo icon, [nexova-icon.svg](logo/nexova-icon.svg).
 
 | File | Source | Author | Licence |
 | --- | --- | --- | --- |
+| [talent-team-640.webp](photos/talent-team-640.webp), [-1280](photos/talent-team-1280.webp): diverse team of several ages talking in a bright city office | [Unsplash](https://unsplash.com/photos/diverse-group-of-people-in-a-modern-office-meeting-YyJNda7nsPo) | Vitaly Gariev | [Unsplash License](https://unsplash.com/license) (free, not Unsplash+) |
+| [services-consulting-640.webp](photos/services-consulting-640.webp), [-1280](photos/services-consulting-1280.webp): consultant reviewing documents with a team | [Pexels](https://www.pexels.com/photo/group-of-business-people-working-together-7691694/) | Yan Krukau | [Pexels License](https://www.pexels.com/license/) |
+
+Both licences allow commercial use without attribution; licences checked on 2026-11-30. Each photo is exported at 640 and 1280px wide, without metadata.
 
 ## 9. Motion
 

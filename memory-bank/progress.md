@@ -21,8 +21,8 @@ Last updated: 2026-11-30
 - Iteration briefing in [nexova-BRIEFING.en.md](../docs/content/web/nexova-BRIEFING.en.md) (Spanish translation: [nexova-BRIEFING.es.md](../docs/content/web/nexova-BRIEFING.es.md)).
 - Scope: landing page and talent registration form with validation, in Spanish and English, in `uis/website/`. Technical decisions in [techContext.md](techContext.md), section 5.
 - Specification, plan and tasks approved: [docs/content/web/plans/](../docs/content/web/plans/spec.md). Tooling ready: Tailwind CSS build in `uis/website/`.
-- Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)); T-02 (logo: symbol, horizontal logo and icon in [docs/brand/logo/](../docs/brand/logo/)); T-03 (service icons in [docs/brand/icons/](../docs/brand/icons/); the logo icon is the favicon).
-- Next task: T-04 (photos).
+- Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)); T-02 (logo: symbol, horizontal logo and icon in [docs/brand/logo/](../docs/brand/logo/)); T-03 (service icons in [docs/brand/icons/](../docs/brand/icons/); the logo icon is the favicon); T-04 (two licensed photos in [docs/brand/photos/](../docs/brand/photos/), for the talent and services sections).
+- Next: update the specification for a light/dark theme switch (developer request), then T-05 (theme tokens).
 
 ## Next
 
