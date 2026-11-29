@@ -64,7 +64,9 @@ uis/website/
 - **Colours and fonts as Tailwind theme tokens (`@theme` in `src/input.css`)** · One place for the brand values in code; utilities such as `bg-brand-600` follow them · INV-02, BRD-01.
 - **Logo and icons drawn as SVG; one or two free-licence photos (Unsplash or Pexels)** · Vector files are light and sharp; photos add warmth to a people business · PERF-02, BRD-02.
 - **Photos converted to WebP at the sizes used, with `width` and `height`** · Reduces weight and layout shifts · PERF-02.
-- **Palette and type pairing proposed with the design-intelligence skill, then checked for contrast** · One creative direction, verified against A11Y-03 · BRD-01.
+- **"Night aurora" visual direction, dark theme only** ([docs/brand/brand-identity.md](../../../brand/brand-identity.md)): deep navy background, hero aurora, grid, frosted-glass details, Geist with one Instrument Serif italic accent word per headline · Chosen by the developer among six previewed directions proposed with the design-intelligence skill; every text and control colour was checked for contrast, which replaced the error red and the control border colour · BRD-01, A11Y-03.
+- **Effects in CSS only** (gradients, masks, `backdrop-filter`, `transform` animations defined as Tailwind theme keyframes), no animation library · Keeps the page light and within INV-02 · PERF-01, A11Y-07.
+- **Fonts self-hosted in `uis/website/fonts/` as WOFF2 (Web Open Font Format 2) files, Latin subset, `font-display: swap`; only Geist regular is preloaded** · No third-party request or cookies, and no invisible text while fonts load · PERF-01.
 
 ## 6. Verification
 

@@ -143,5 +143,5 @@ Target: WCAG (Web Content Accessibility Guidelines) 2.2 level AA.
 
 ## 11. Brand (BRD)
 
-- **BRD-01** The logo, colours and typography shall follow the brand guide in `docs/brand/README.md` (task T-01).
+- **BRD-01** The logo, colours and typography shall follow the brand guide in [docs/brand/brand-identity.md](../../../brand/brand-identity.md).
 - **BRD-02** Every third-party photo shall have a licence that allows commercial use, recorded with its source and author in the brand guide.
