@@ -32,6 +32,7 @@ uis/website/
 - **A talent section between "why Nexova" and "contact"** · The navigation of the briefing includes "Talent" but no section matches it; adding it keeps the six required sections in their order · LND-01, LND-10.
 - **Mobile menu with a `<button aria-expanded aria-controls>` and a small script (`nav.js`)**, hidden from `md` · Developer's choice of a hamburger menu; a native button gives keyboard and screen-reader support · LND-04 to LND-06.
 - **Progressive enhancement for the menu**: the links are visible in the HTML (HyperText Markup Language); the script collapses them on load · Works without JavaScript · LND-06.
+- **Sticky header with a frosted-glass background; a base layer in `src/input.css` sets one `:focus-visible` outline in `accent` and `scroll-padding-top` for the header height** · One focus style for every control, and anchor targets or focused elements never hide behind the sticky header (WCAG 2.4.11) · A11Y-01, A11Y-02.
 - **Language switcher as a plain link to the twin page (`hreflang`, `lang`)** · No script and crawlable · LND-13, SEO-04.
 
 ## 3. Registration form

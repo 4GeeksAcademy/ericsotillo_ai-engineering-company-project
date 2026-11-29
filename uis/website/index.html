@@ -45,7 +45,26 @@
   </script>
 </head>
 <body class="bg-bg font-sans text-fg antialiased">
-  <main id="contenido">
+  <a href="#contenido" class="sr-only rounded-xl bg-surface px-4 py-3 font-medium text-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Saltar al contenido</a>
+
+  <header class="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3 md:px-8">
+      <a href="./" class="rounded-lg">
+        <img src="img/nexova-logo-dark.svg" alt="Nexova" width="150" height="32" class="h-8 w-auto light:hidden">
+        <img src="img/nexova-logo-light.svg" alt="Nexova" width="150" height="32" class="hidden h-8 w-auto light:block">
+      </a>
+      <nav aria-label="Principal" class="w-full md:w-auto">
+        <ul id="menu-principal" class="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] font-medium">
+          <li><a href="#inicio" class="rounded-md text-fg-soft transition-colors hover:text-fg">Inicio</a></li>
+          <li><a href="#servicios" class="rounded-md text-fg-soft transition-colors hover:text-fg">Servicios</a></li>
+          <li><a href="#talento" class="rounded-md text-fg-soft transition-colors hover:text-fg">Talento</a></li>
+          <li><a href="#contacto" class="rounded-md text-fg-soft transition-colors hover:text-fg">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
   </main>
 </body>
 </html>

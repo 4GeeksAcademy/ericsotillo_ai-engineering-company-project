@@ -100,6 +100,21 @@
 }
 
 /*
+  Base: one visible focus style for every interactive element (A11Y-01), and room for the
+  sticky header so anchor targets and focused elements are never hidden behind it.
+*/
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nx-accent);
+    outline-offset: 3px;
+  }
+}
+
+/*
   Custom utilities read the --nx-* variables directly. The --color-* tokens are declared on
   :root, where var() resolves to the dark values, so they would not follow the light theme.
 */
