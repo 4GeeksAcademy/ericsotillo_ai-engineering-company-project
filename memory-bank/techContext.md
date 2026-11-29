@@ -62,6 +62,7 @@ Note: `skills/` (template) is for skills of Nexova's AI product; the coding agen
 - **Public website in `uis/website/`** · Folder structure already defined in the repository ([AGENTS.md](../AGENTS.md) › Where things go and section 4) · 2026-11-29.
 - **Website languages**: Spanish as the base language and a complete English version, as twin static pages (`uis/website/en/`) with a language switcher · Nexova also operates in the United States · 2026-11-29.
 - **Tailwind CSS v4 through its command-line tool, not the content delivery network (CDN)**; the generated `css/styles.css` is versioned · Better PageSpeed results; the versioned stylesheet lets the site run with `npx http-server` without a build step · 2026-11-29.
+- **Third-party agent skills versioned in `.agents/skills/`** (`web-design-guidelines`, `better-accessibility`), copied from a reviewed, pinned commit and listed with their source in [AGENTS.md](../AGENTS.md) › Rules and skills · So other developers use them and know which skills the project relies on · 2026-11-29.
 
 ## 6. Technical constraints
 

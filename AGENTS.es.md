@@ -34,6 +34,10 @@ Lee [BRIEFING.md](BRIEFING.md) solo cuando necesites el detalle de un área, no 
 
 - [docs-style](.agents/rules/docs-style.md): convenciones de redacción para archivos Markdown (se aplica automáticamente a `**/*.md`).
 - [update-memory-bank](.agents/skills/update-memory-bank/SKILL.md) (skill): actualiza `progress.md` y `techContext.md` cuando una tarea se completa, empieza o se bloquea. Se usa en el paso 5 del flujo previo al commit.
+- [web-design-guidelines](.agents/skills/web-design-guidelines/SKILL.md) (skill, de terceros): revisa los archivos de interfaz contra las Web Interface Guidelines al cerrar una fase de `uis/`. El texto literal del briefing prevalece sobre sus reglas de redacción. Origen: `vercel-labs/agent-skills` @ `53b6e3d`.
+- [better-accessibility](.agents/skills/better-accessibility/SKILL.md) (skill, de terceros): revisa y corrige teclado, foco, ARIA, formularios y anuncios para lectores de pantalla según WCAG (Web Content Accessibility Guidelines) 2.2. Origen: `jakubkrehel/skills` @ `8d4b209`.
+
+Las skills de terceros se copian sin cambios desde el commit fijado, sin los archivos de metadatos específicos de una herramienta; solo se actualizan sustituyendo la carpeta por un commit más reciente ya revisado.
 
 ## Flujo previo al commit
 
