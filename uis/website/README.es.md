@@ -1,6 +1,6 @@
 # `uis/website`
 
-Sitio web público de Nexova: una landing page y un formulario de registro de talento, en español (idioma base) e inglés. Requisitos: [docs/content/web/nexova-BRIEFING.es.md](../../docs/content/web/nexova-BRIEFING.es.md).
+Sitio web público de Nexova: una landing page y un formulario de registro de talento, en español (idioma base) e inglés. Requisitos: [docs/content/web/nexova-BRIEFING.es.md](../../docs/content/web/nexova-BRIEFING.es.md). Especificación, plan y tareas: [docs/content/web/plans/](../../docs/content/web/plans/spec.md); léelos antes de cambiar esta carpeta.
 
 ## Stack
 
