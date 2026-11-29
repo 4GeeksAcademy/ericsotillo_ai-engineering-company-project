@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* Do not scan the generated stylesheet for classes: it would keep stale ones. */
+@source not "../css";
