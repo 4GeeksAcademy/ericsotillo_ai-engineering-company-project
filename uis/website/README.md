@@ -1,6 +1,6 @@
 # `uis/website`
 
-Nexova's public website: a landing page and a talent registration form, in Spanish (base language) and English. Requirements: [docs/content/web/nexova-BRIEFING.en.md](../../docs/content/web/nexova-BRIEFING.en.md).
+Nexova's public website: a landing page and a talent registration form, in Spanish (base language) and English. Requirements: [docs/content/web/nexova-BRIEFING.en.md](../../docs/content/web/nexova-BRIEFING.en.md). Specification, plan and tasks: [docs/content/web/plans/](../../docs/content/web/plans/spec.md); read them before changing this folder.
 
 ## Stack
 
