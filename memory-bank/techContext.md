@@ -58,6 +58,10 @@ Note: `skills/` (template) is for skills of Nexova's AI product; the coding agen
 - **Naming convention**: kebab-case for new files (rules, skills, docs); snake_case for Python code (PEP 8); UPPERCASE for root meta files (`README.md`, `AGENTS.md`, `BRIEFING.md`). Spanish translations use the `.es.md` suffix (`BRIEFING.es.md`, `projectbrief.es.md`). Exception: the memory bank keeps its canonical names (`projectbrief.md`, `techContext.md`, `progress.md`) · Each convention follows its ecosystem's standard; the memory bank names are a project requirement · 2026-11-20.
 - **Coding agent in neutral paths**: `AGENTS.md` and `.agents/` (rules, skills); no files specific to a particular tool are versioned · `AGENTS.md` is an open standard, the project requires `.agents/` and the repository is not tied to a vendor · 2026-11-20.
 - **Language**: the files the agent reads (`AGENTS.md`, `memory-bank/`, `.agents/`) are in English and are the source of truth. Only stable files have a `.es.md` translation, for the team to read; if they differ, English prevails · A single source for the agent, consistent with `BRIEFING.md`, and fewer tokens · 2026-11-20.
+- **Iteration briefings in `docs/content/<topic>/`**, kept as received ([docs/content/README.md](../docs/content/README.md)) · One place to store the briefing of each iteration · 2026-11-29.
+- **Public website in `uis/website/`** · Folder structure already defined in the repository ([AGENTS.md](../AGENTS.md) › Where things go and section 4) · 2026-11-29.
+- **Website languages**: Spanish as the base language and a complete English version, as twin static pages (`uis/website/en/`) with a language switcher · Nexova also operates in the United States · 2026-11-29.
+- **Tailwind CSS v4 through its command-line tool, not the content delivery network (CDN)**; the generated `css/styles.css` is versioned · Better PageSpeed results; the versioned stylesheet lets the site run with `npx http-server` without a build step · 2026-11-29.
 
 ## 6. Technical constraints
 
