@@ -144,7 +144,8 @@
             </fieldset>
             <div class="sm:col-span-2">
               <label for="linkedin" class="block text-sm font-medium text-fg-soft">LinkedIn (URL del perfil) <span class="font-normal text-fg-muted">(opcional)</span></label>
-              <input type="url" id="linkedin" name="linkedin" autocomplete="url" spellcheck="false" class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg">
+              <input type="url" id="linkedin" name="linkedin" autocomplete="url" spellcheck="false" aria-describedby="linkedin-hint" class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg">
+              <p id="linkedin-hint" class="mt-2 text-sm text-fg-muted">Empieza por https:// (ej: https://www.linkedin.com/in/tu-perfil)</p>
             </div>
           </div>
         </fieldset>
@@ -159,8 +160,8 @@
               <p id="comments-counter" class="mt-2 text-sm text-fg-muted tabular-nums">Máximo 500 caracteres</p>
             </div>
             <div>
-              <label for="data-policy" class="flex cursor-pointer items-start gap-3">
-                <input type="checkbox" id="data-policy" name="data-policy" value="accepted" required class="mt-0.5 size-5 shrink-0 accent-accent">
+              <label for="data-policy" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10 has-[[aria-invalid=true]]:border-danger">
+                <input type="checkbox" id="data-policy" name="data-policy" value="accepted" required class="size-5 shrink-0 accent-accent">
                 <span class="text-fg-soft">Acepto política de datos <span class="text-accent" aria-hidden="true">*</span></span>
               </label>
             </div>

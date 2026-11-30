@@ -19,7 +19,7 @@ const MESSAGES = {
     linkedin: "Si incluyes LinkedIn, debe ser una URL válida",
     comments: (remaining) => `Los comentarios no pueden exceder 500 caracteres (quedan ${remaining})`,
     "data-policy": "Debes aceptar la política de tratamiento de datos para continuar",
-    counter: (remaining) => `Quedan ${remaining} caracteres`,
+    counter: (length) => (length > 500 ? `${length}/500 caracteres · sobran ${length - 500}` : `${length}/500 caracteres`),
   },
   en: {
     "full-name": "Name must contain at least first and last name",
@@ -33,7 +33,7 @@ const MESSAGES = {
     linkedin: "If you include LinkedIn, it must be a valid URL",
     comments: (remaining) => `Comments cannot exceed 500 characters (${remaining} remaining)`,
     "data-policy": "You must accept the data processing policy to continue",
-    counter: (remaining) => `${remaining} characters remaining`,
+    counter: (length) => (length > 500 ? `${length}/500 characters · ${length - 500} too many` : `${length}/500 characters`),
   },
 };
 
@@ -69,7 +69,7 @@ const rules = {
   "english-level": () => check(value("english-level") !== "", "english-level"),
   availability: () => check(value("availability") !== "", "availability"),
   linkedin: () => check(isWebUrl(value("linkedin")), "linkedin"),
-  comments: () => (remaining() < 0 ? messages.comments(remaining()) : ""),
+  comments: () => (commentsLength() > COMMENTS_LIMIT ? messages.comments(0) : ""),
   "data-policy": () => check(form.elements["data-policy"].checked, "data-policy"),
 };
 
@@ -84,13 +84,13 @@ function isWebUrl(text) {
   return text === "" || ["http:", "https:"].includes(URL.parse(text)?.protocol);
 }
 
-/** Characters left in the comments; negative when the text is over the limit (plan, VAL-08). */
-function remaining() {
-  return COMMENTS_LIMIT - form.elements.comments.value.length;
+function commentsLength() {
+  return form.elements.comments.value.length;
 }
 
+/** The counter states the excess ("sobran N"); the briefing's message keeps "(quedan 0)" (plan, VAL-08). */
 function updateCounter() {
-  counter.textContent = messages.counter(remaining());
+  counter.textContent = messages.counter(commentsLength());
 }
 
 /** Validate one field by name, show or clear its error, and tell whether it is valid. */
