@@ -120,6 +120,11 @@
   with currentColor, so it follows the danger colour of each theme.
 */
 @layer components {
+  /* Room above a field's block when the script scrolls to it (focus on the first error), on top of scroll-padding. */
+  form :where(div, fieldset) {
+    scroll-margin-top: 1rem;
+  }
+
   .field-error {
     display: flex;
     align-items: flex-start;

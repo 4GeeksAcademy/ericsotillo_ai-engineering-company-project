@@ -156,7 +156,22 @@ export function clearError(name) {
   }
 }
 
-// The HTML limit holds without JavaScript; with it, the counter and the briefing's message take over.
+/** Bring the field's block into view below the sticky header, label included, and focus it. */
+function focusField(name) {
+  containerOf(name).scrollIntoView({ block: "start" });
+  controlsOf(name)[0].focus({ preventScroll: true });
+}
+
+/** Replace the form with the success message and move focus to its heading (FRM-08). */
+function showSuccess() {
+  form.hidden = true;
+  document.getElementById("registro-exito").hidden = false;
+  document.getElementById("exito-titulo").focus();
+}
+
+// With JavaScript, the briefing's messages replace the browser's own (FRM-10 keeps them without it),
+// and the counter replaces the HTML character limit.
+form.noValidate = true;
 form.elements.comments.removeAttribute("maxlength");
 updateCounter();
 
@@ -176,4 +191,16 @@ form.addEventListener("focusout", ({ target }) => {
 
 form.addEventListener("change", ({ target }) => {
   if (CHOICE_TYPES.has(target.type)) validateField(target.name);
+});
+
+/** Submission (VAL-11, VAL-16): validate every field; stop at the first error or show the success message. */
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const names = new Set([...form.elements].map((control) => control.name).filter(Boolean));
+  const invalid = [...names].filter((name) => !validateField(name));
+  if (invalid.length) {
+    focusField(invalid[0]);
+  } else {
+    showSuccess();
+  }
 });
