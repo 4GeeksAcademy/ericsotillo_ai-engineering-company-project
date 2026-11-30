@@ -34,7 +34,8 @@ Last updated: 2026-11-30
 - Developer decision (2026-11-30): the form stays on one page, without steps or a review step; FRM-04 to FRM-07, T-27 and T-28 are withdrawn in the [plan documents](../docs/content/web/plans/plan.md).
 - T-25 completed: submission validates every field, focuses the first error with its label visible and shows the success message; the mobile header lost 12px of empty space that hid that label.
 - T-26 completed: "Clear" removes every error, resets the counter and the typed-in fields, and focuses the first field.
-- Next: T-29 (review the form with the keyboard, a screen reader and the accessibility review skill; also check both pages at 320px).
+- T-29 completed: keyboard walk (21 stops, visible focus), accessible names and descriptions, 320px reflow and 200% zoom on both pages, accessibility review skill (no high or medium findings; three low ones fixed) and a Windows Narrator test by the developer, which confirmed the error announcement pattern. Phase 3 (Spanish registration form) is complete, with landing page refinements made during the developer's review.
+- Next: pull request of `feature/website-form` into `feature/public-website`, then phase 4 (English version, T-30 onwards).
 
 ## Next
 

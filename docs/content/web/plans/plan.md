@@ -39,8 +39,8 @@ uis/website/
 - **One page with the three groups visible, no steps and no review step** · Eleven fields in three titled groups can be seen at once, so a review repeats what is on screen; steps would add focus handling between groups, errors hidden in earlier groups and one more script, without a clear gain for the user. Replaces the earlier "three steps plus a review" decision (developer decision, 2026-11-30) · FRM-02, FRM-08, VAL-16.
 - **No browser storage (`sessionStorage`, `localStorage`)** · Entered data is personal data; a reload starts an empty form · INV-05.
 - **`novalidate` on the form, set by the script** · Custom messages replace the browser's pop-ups only when JavaScript runs; without it, native validation still blocks invalid data · FRM-10, VAL-10.
-- **Success shown in place**: the form is replaced by the message inside a `role="status"` region, and focus moves to its heading · Simpler than a modal dialog and announced to screen readers · FRM-08.
-- **Errors announced through `aria-describedby` and focus on the first invalid field**, not `role="alert"` on every message · Field errors are tied to their control; one alert per field would interrupt the reader repeatedly · VAL-10, A11Y-01. **To be confirmed** with a screen-reader test (task T-29).
+- **Success shown in place**: the form is replaced by the message and focus moves to its heading, which is the announcement; no live region, because a region shown with its text already inside is announced inconsistently and could be read twice · Simpler than a modal dialog · FRM-08.
+- **Errors announced through `aria-describedby` and focus on the first invalid field**, not `role="alert"` on every message · Field errors are tied to their control; one alert per field would interrupt the reader repeatedly · VAL-10, A11Y-01. Confirmed with Windows Narrator by the developer (T-29, 2026-11-30).
 
 ## 4. Validation rules
 

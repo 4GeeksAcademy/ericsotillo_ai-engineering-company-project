@@ -132,6 +132,8 @@ Outline icons on a 24px grid, 1.75 stroke, rounded caps and joins, drawn in SVG,
 | [sector-finance.svg](icons/sector-finance.svg) | Financial services sector: a rising bar chart |
 | [flag-es.svg](icons/flag-es.svg) | Spain (Valencia office): simplified flag, no coat of arms |
 | [flag-us.svg](icons/flag-us.svg) | United States (Miami office): simplified flag, no stars |
+| [social-linkedin.svg](icons/social-linkedin.svg) | LinkedIn profile link: "in" inside a rounded square, in the brand outline style (not the official logo) |
+| [social-instagram.svg](icons/social-instagram.svg) | Instagram profile link: camera outline, in the brand outline style (not the official logo) |
 
 Flags are the only filled icons: they keep their real colours, with a thin outline so they stand out on both themes. They are drawn in SVG because Windows has no flag emoji (it shows the letters "ES" and "US").
 
