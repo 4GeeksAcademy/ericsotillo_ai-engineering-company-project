@@ -42,7 +42,8 @@ Last updated: 2026-11-30
 - T-33 completed: both pairs have the same tags, ids (except the four LND-03 anchors), field names and option values; INV-03 reworded to say so. Phase 4 (English version) is complete.
 - Phase 4 merged into `feature/public-website` (PR #8).
 - Phase 5 (audit and delivery) started on `chore/website-audit`: T-34 completed (W3C Nu HTML checker: 0 messages on the four pages; Schema.org validator: one `Organization`, 0 errors and 0 warnings on both landing pages; both validators shown to flag a deliberately broken input).
-- Next: T-35 (Lighthouse on the four pages) and T-36 (public Codespaces URL and PageSpeed Insights).
+- T-35 completed: Lighthouse 13.6.0 (local, mobile) scores 99–100 in Performance and 100 in Accessibility, Best practices and SEO on the four pages; no finding required a change. Results and decisions in [docs/content/web/tests/audit-report.md](../docs/content/web/tests/audit-report.md).
+- Next: T-36 (serve the site on a public Codespaces URL and record the PageSpeed Insights score).
 
 ## Next
 
