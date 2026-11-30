@@ -30,7 +30,8 @@ Last updated: 2026-11-30
 - T-21 completed: `uis/website/validation.js` with the message dictionary (es/en), `showError` / `clearError` and the `input`, `focusout` and `change` wiring.
 - T-22 completed: rules for full name, email and phone (20 cases checked, timing checked with real typing).
 - T-23 completed: rules for the selects, years of experience and availability.
-- Next: T-24 (LinkedIn, comments with its counter, data policy).
+- T-24 completed: rules for LinkedIn, comments (live counter, negative above 500) and the data policy. Every field now has its rule.
+- Next: T-25 (submission: `novalidate`, focus on the first error, success message).
 
 ## Next
 

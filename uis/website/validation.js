@@ -19,6 +19,7 @@ const MESSAGES = {
     linkedin: "Si incluyes LinkedIn, debe ser una URL válida",
     comments: (remaining) => `Los comentarios no pueden exceder 500 caracteres (quedan ${remaining})`,
     "data-policy": "Debes aceptar la política de tratamiento de datos para continuar",
+    counter: (remaining) => `Quedan ${remaining} caracteres`,
   },
   en: {
     "full-name": "Name must contain at least first and last name",
@@ -32,14 +33,18 @@ const MESSAGES = {
     linkedin: "If you include LinkedIn, it must be a valid URL",
     comments: (remaining) => `Comments cannot exceed 500 characters (${remaining} remaining)`,
     "data-policy": "You must accept the data processing policy to continue",
+    counter: (remaining) => `${remaining} characters remaining`,
   },
 };
 
 const TEXT_TYPES = new Set(["text", "email", "tel", "number", "url", "textarea"]);
 const CHOICE_TYPES = new Set(["select-one", "radio", "checkbox"]);
 
+const COMMENTS_LIMIT = 500;
+
 const messages = MESSAGES[document.documentElement.lang];
 const form = document.getElementById("registro");
+const counter = document.getElementById("comments-counter");
 const dirty = new Set();
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -63,12 +68,29 @@ const rules = {
   sector: () => check(value("sector") !== "", "sector"),
   "english-level": () => check(value("english-level") !== "", "english-level"),
   availability: () => check(value("availability") !== "", "availability"),
+  linkedin: () => check(isWebUrl(value("linkedin")), "linkedin"),
+  comments: () => (remaining() < 0 ? messages.comments(remaining()) : ""),
+  "data-policy": () => check(form.elements["data-policy"].checked, "data-policy"),
 };
 
 /** A whole number from 0 to 50. An empty value is not 0: Number("") would turn it into 0. */
 function isYears(text) {
   const years = Number(text);
   return text !== "" && Number.isInteger(years) && years >= 0 && years <= 50;
+}
+
+/** Empty (LinkedIn is optional), or a URL that starts with http:// or https://. */
+function isWebUrl(text) {
+  return text === "" || ["http:", "https:"].includes(URL.parse(text)?.protocol);
+}
+
+/** Characters left in the comments; negative when the text is over the limit (plan, VAL-08). */
+function remaining() {
+  return COMMENTS_LIMIT - form.elements.comments.value.length;
+}
+
+function updateCounter() {
+  counter.textContent = messages.counter(remaining());
 }
 
 /** Validate one field by name, show or clear its error, and tell whether it is valid. */
@@ -134,9 +156,18 @@ export function clearError(name) {
   }
 }
 
+// The HTML limit holds without JavaScript; with it, the counter and the briefing's message take over.
+form.elements.comments.removeAttribute("maxlength");
+updateCounter();
+
 form.addEventListener("input", ({ target }) => {
   dirty.add(target.name);
-  if (target.getAttribute("aria-invalid") === "true") validateField(target.name);
+  if (target.name === "comments") {
+    updateCounter();
+    validateField("comments");
+  } else if (target.getAttribute("aria-invalid") === "true") {
+    validateField(target.name);
+  }
 });
 
 form.addEventListener("focusout", ({ target }) => {

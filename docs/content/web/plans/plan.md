@@ -54,7 +54,7 @@ uis/website/
 | VAL-03 | `/^\+\d{1,3}(?:[\s-]?\d){6,14}$/` |
 | VAL-05 | `Number.isInteger(n) && n >= 0 && n <= 50`; whole numbers only |
 | VAL-07 | Empty, or `new URL(value)` succeeds with protocol `http:` or `https:` |
-| VAL-08 | `maxlength="500"` in the HTML, so the limit holds without JavaScript (FRM-10); the script removes it, like `novalidate`, so the rule and its message can apply. The counter shows `500 − length`; without JavaScript it reads "Máximo 500 caracteres". **To be confirmed**: above 500 the counter and the message show a negative remaining value that states the excess |
+| VAL-08 | `maxlength="500"` in the HTML, so the limit holds without JavaScript (FRM-10); the script removes it, like `novalidate`, so the rule and its message can apply. The counter shows `500 − length`; without JavaScript it reads "Máximo 500 caracteres". Above 500 the counter and the message show a negative remaining value that states the excess (confirmed by the developer, 2026-11-30) |
 
 - **Timing with three events per field**: `blur` validates format only if the field was typed in (a `dirty` set per form), `change` validates selects, radios and the checkbox, and `input` re-validates only fields that already show an error, plus the comments counter on every keystroke · "Late to warn, early to reward": no errors while typing or tabbing through, immediate relief once fixed; the comments limit is numeric and visible, so it warns at once · VAL-12 to VAL-16, VAL-08.
 - **One validation function per rule, reused by every event, "Next" and the confirmation** · A single source of each rule, so the timing never changes the result · VAL-01 to VAL-09, VAL-16.
