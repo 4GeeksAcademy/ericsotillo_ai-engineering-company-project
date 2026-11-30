@@ -37,7 +37,8 @@ Last updated: 2026-11-30
 - T-29 completed: keyboard walk (21 stops, visible focus), accessible names and descriptions, 320px reflow and 200% zoom on both pages, accessibility review skill (no high or medium findings; three low ones fixed) and a Windows Narrator test by the developer, which confirmed the error announcement pattern. Phase 3 (Spanish registration form) is complete, with landing page refinements made during the developer's review.
 - Phase 3 merged into `feature/public-website` (PR #7).
 - Phase 4 (English version) started on `feature/website-english`: T-30 completed (`uis/website/en/index.html`, built from the Spanish page with the English briefing's copy; only the four navigation anchors change, following LND-03).
-- Next: T-31 (`en/application.html`).
+- T-31 completed: `uis/website/en/application.html`; `validation.js` shows the English messages from `<html lang="en">` without changes.
+- Next: T-32 (language switcher and `hreflang` links on the four pages).
 
 ## Next
 
