@@ -1,6 +1,6 @@
 # Progress: Nexova Solutions
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 ## Done
 
@@ -20,6 +20,12 @@ Last updated: 2026-11-29
 
 - Iteration briefing in [nexova-BRIEFING.en.md](../docs/content/web/nexova-BRIEFING.en.md) (Spanish translation: [nexova-BRIEFING.es.md](../docs/content/web/nexova-BRIEFING.es.md)).
 - Scope: landing page and talent registration form with validation, in Spanish and English, in `uis/website/`. Technical decisions in [techContext.md](techContext.md), section 5.
+- Specification, plan and tasks approved: [docs/content/web/plans/](../docs/content/web/plans/spec.md). Tooling ready: Tailwind CSS build in `uis/website/`.
+- Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)); T-02 (logo: symbol, horizontal logo and icon in [docs/brand/logo/](../docs/brand/logo/)); T-03 (service icons in [docs/brand/icons/](../docs/brand/icons/); the logo icon is the favicon); T-04 (two licensed photos in [docs/brand/photos/](../docs/brand/photos/), for the talent and services sections).
+- Specification updated with a light/dark theme switch (developer request, approved 2026-11-30); T-37 (light palette and role-based tokens in the brand guide) completed.
+- T-05 completed: role colour tokens for both themes, self-hosted fonts with their licences, aurora, grid and gradient-text utilities in `uis/website/src/input.css`. Phase 1 (brand and design system) is complete.
+- Phase 2 (Spanish landing page) complete: T-06 to T-14, T-38 (theme button) and T-15 (review at 375, 768 and 1280px, keyboard order and interface guidelines). The landing page links to `application.html`, which arrives in phase 3.
+- Next: pull request of `feature/website-landing` into `feature/public-website`, then phase 3 (registration form, T-16 onwards).
 
 ## Next
 

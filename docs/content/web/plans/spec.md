@@ -26,7 +26,7 @@ Out of scope:
 - **INV-02** All styling comes from Tailwind CSS utility classes compiled into `css/styles.css`; no inline `style` attributes, no `<style>` blocks and no hand-written CSS (CSS: Cascading Style Sheets) beyond Tailwind configuration.
 - **INV-03** Each Spanish page and its English twin have the same structure, the same `id` attributes and the same form field `name` and option values.
 - **INV-04** The site works from the repository root with `npx http-server uis/website -p 3000 -a 0.0.0.0`, without a build step.
-- **INV-05** No personal data entered in the form leaves the page or is written to browser storage.
+- **INV-05** No personal data entered in the form leaves the page or is written to browser storage. The only stored value is the theme preference (`dark` or `light`).
 
 ## 3. Pages
 
@@ -38,7 +38,7 @@ Out of scope:
 ## 4. Landing page (LND)
 
 - **LND-01** The landing page shall contain, in this order: header, hero, services, why Nexova, talent, contact and footer. Content: briefing › Landing page content.
-- **LND-02** The header shall show the Nexova logo, the navigation (Home, Services, Talent, Contact, in the page language) and a language switcher.
+- **LND-02** The header shall show the Nexova logo, the navigation (Home, Services, Talent, Contact, in the page language), a language switcher and the theme button (THM-02).
 - **LND-03** When a navigation link is activated, the page shall move to its section (`#inicio`/`#home`, `#servicios`/`#services`, `#talento`/`#talent`, `#contacto`/`#contact`).
 - **LND-04** While the viewport is narrower than the `md` breakpoint (768px), the navigation shall be collapsed behind a menu button.
 - **LND-05** When the menu button is activated, the navigation shall expand and the button shall expose `aria-expanded="true"`; when it is activated again, the Escape key is pressed or a link is chosen, the navigation shall collapse and the button shall expose `aria-expanded="false"`.
@@ -135,13 +135,24 @@ Target: WCAG (Web Content Accessibility Guidelines) 2.2 level AA.
 - **I18N-01** Spanish pages shall use the Spanish briefing and English pages the English briefing as their only source of text.
 - **I18N-02** Validation messages shall be shown in the language of the page (`<html lang>`).
 
-## 10. Performance (PERF)
+## 10. Theme (THM)
+
+Dark is the brand theme; a light theme improves reading in bright light, such as outdoors on a phone.
+
+- **THM-01** On a first visit, the site shall show the dark theme.
+- **THM-02** The header of every page shall show a theme button whose accessible name states the theme it switches to, in the page language.
+- **THM-03** When the theme button is activated, the site shall switch between the dark and light themes, update the button and remember the choice for later visits.
+- **THM-04** When a page loads with a remembered choice, the site shall apply it before the first paint, so the other theme never flashes.
+- **THM-05** If JavaScript is unavailable, then the site shall show the dark theme and hide the theme button.
+- **THM-06** Both themes shall meet A11Y-03, and each shall use the logo version made for its background.
+
+## 11. Performance (PERF)
 
 - **PERF-01** Each page shall score at least 80 for Performance in PageSpeed Insights (mobile) on the public Codespaces URL; target 90.
 - **PERF-02** Raster images shall be WebP with explicit `width` and `height`; images below the first screen shall load lazily.
 - **PERF-03** Each page shall load without errors in the browser console.
 
-## 11. Brand (BRD)
+## 12. Brand (BRD)
 
-- **BRD-01** The logo, colours and typography shall follow the brand guide in `docs/brand/README.md` (task T-01).
+- **BRD-01** The logo, colours and typography shall follow the brand guide in [docs/brand/brand-identity.md](../../../brand/brand-identity.md).
 - **BRD-02** Every third-party photo shall have a licence that allows commercial use, recorded with its source and author in the brand guide.

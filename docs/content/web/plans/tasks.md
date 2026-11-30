@@ -11,11 +11,12 @@ The *order*: atomic tasks, each with one verifiable result. They implement [plan
 
 | ID | Task | Verifies |
 | --- | --- | --- |
-| T-01 | Create `docs/brand/README.md` with palette, typography, logo usage, imagery rules and tone, from the design-intelligence proposal | BRD-01, A11Y-03 |
+| T-01 | Create `docs/brand/brand-identity.md` with palette, typography, logo usage, imagery rules and tone, from the design-intelligence proposal, and the folder README | BRD-01, A11Y-03 |
 | T-02 | Draw the Nexova logo (symbol and wordmark) in SVG (Scalable Vector Graphics); masters in `docs/brand/logo/`, approved by the developer | BRD-01 |
 | T-03 | Draw the three service icons and the favicon in SVG | BRD-01, SEO-05 |
 | T-04 | Select up to two free-licence photos, record source, author and licence, and export them as WebP | BRD-02, PERF-02 |
-| T-05 | Add the brand colours and fonts as theme tokens in `src/input.css` | INV-02, BRD-01 |
+| T-37 | Add the light palette, its verified contrast and the theme rules to the brand guide | THM-06, A11Y-03 |
+| T-05 | Add the brand colours (CSS (Cascading Style Sheets) variables for both themes), fonts (self-hosted WOFF2 (Web Open Font Format 2) files) and aurora keyframes as theme tokens in `src/input.css` | INV-02, BRD-01, PERF-01, THM-06 |
 
 ## Phase 2 · Landing page in Spanish (`feature/website-landing`)
 
@@ -24,6 +25,7 @@ The *order*: atomic tasks, each with one verifiable result. They implement [plan
 | T-06 | Create `index.html` with the document head: language, title, description, favicon, stylesheet and JSON-LD (JavaScript Object Notation for Linked Data) | SEO-01, SEO-03, SEO-05 |
 | T-07 | Add the skip link and the header with logo and navigation | LND-02, LND-03, A11Y-02 |
 | T-08 | Add the mobile menu button and `nav.js` | LND-04, LND-05, LND-06 |
+| T-38 | Add the theme button, the inline head script and `theme.js` | THM-01 to THM-05 |
 | T-09 | Add the hero section | LND-01, LND-07 |
 | T-10 | Add the services section | LND-08 |
 | T-11 | Add the why Nexova section | LND-09 |

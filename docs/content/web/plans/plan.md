@@ -18,6 +18,7 @@ uis/website/
 ├── validation.js         validation rules and messages (es, en)
 ├── form-steps.js         steps, review and submission flow
 ├── nav.js                mobile menu
+├── theme.js              theme button
 ├── img/                  logo, icons, photos, favicon (copies from docs/brand/)
 ├── src/input.css         Tailwind entry and brand theme
 └── css/styles.css        generated
@@ -31,6 +32,7 @@ uis/website/
 - **A talent section between "why Nexova" and "contact"** · The navigation of the briefing includes "Talent" but no section matches it; adding it keeps the six required sections in their order · LND-01, LND-10.
 - **Mobile menu with a `<button aria-expanded aria-controls>` and a small script (`nav.js`)**, hidden from `md` · Developer's choice of a hamburger menu; a native button gives keyboard and screen-reader support · LND-04 to LND-06.
 - **Progressive enhancement for the menu**: the links are visible in the HTML (HyperText Markup Language); the script collapses them on load · Works without JavaScript · LND-06.
+- **Sticky header with a frosted-glass background; a base layer in `src/input.css` sets one `:focus-visible` outline in `accent` and `scroll-padding-top` for the header height** · One focus style for every control, and anchor targets or focused elements never hide behind the sticky header (WCAG 2.4.11) · A11Y-01, A11Y-02.
 - **Language switcher as a plain link to the twin page (`hreflang`, `lang`)** · No script and crawlable · LND-13, SEO-04.
 
 ## 3. Registration form
@@ -64,9 +66,20 @@ uis/website/
 - **Colours and fonts as Tailwind theme tokens (`@theme` in `src/input.css`)** · One place for the brand values in code; utilities such as `bg-brand-600` follow them · INV-02, BRD-01.
 - **Logo and icons drawn as SVG; one or two free-licence photos (Unsplash or Pexels)** · Vector files are light and sharp; photos add warmth to a people business · PERF-02, BRD-02.
 - **Photos converted to WebP at the sizes used, with `width` and `height`** · Reduces weight and layout shifts · PERF-02.
-- **Palette and type pairing proposed with the design-intelligence skill, then checked for contrast** · One creative direction, verified against A11Y-03 · BRD-01.
+- **"Night aurora" visual direction, dark theme by default** (light theme in section 6) ([docs/brand/brand-identity.md](../../../brand/brand-identity.md)): deep navy background, hero aurora, grid, frosted-glass details, Geist with one Instrument Serif italic accent word per headline · Chosen by the developer among six previewed directions proposed with the design-intelligence skill; every text and control colour was checked for contrast, which replaced the error red and the control border colour · BRD-01, A11Y-03.
+- **Effects in CSS (Cascading Style Sheets) only** (gradients, masks, `backdrop-filter`, `transform` animations defined as Tailwind theme keyframes), no animation library · Keeps the page light and within INV-02 · PERF-01, A11Y-07.
+- **Fonts self-hosted in `uis/website/fonts/` as WOFF2 (Web Open Font Format 2) files, Latin subset, `font-display: swap`; only Geist regular is preloaded** · No third-party request or cookies, and no invisible text while fonts load · PERF-01.
 
-## 6. Verification
+## 6. Theme
+
+- **Dark on first visit; the light theme only on request** · Developer's choice: the dark aurora is the brand's identity · THM-01.
+- **Semantic colour tokens backed by CSS variables**: Tailwind tokens (`bg-surface`, `text-fg`, `text-accent`…) read variables whose dark values live on `:root` and light values on `[data-theme="light"]`, in `src/input.css`. Components never repeat classes per theme · One markup for both themes; switching only swaps variables · THM-03, THM-06, INV-02.
+- **A `light:` custom variant only for exceptions**, such as swapping the dark and light logo files · THM-06.
+- **A few lines of inline script in `<head>`** read the stored preference and set `data-theme` before the page paints; `theme.js` wires the button and stores the choice in `localStorage` · Prevents a flash of the wrong theme; a theme preference is not personal data · THM-03, THM-04, INV-05.
+- **The button is rendered hidden and revealed by the script** · Without JavaScript the dark theme stays and no dead button is shown · THM-05.
+- **The light theme gets its own verified palette** in the brand guide (darker accents, error red `#B91C1C`, white text on a `#0F766E` → `#1D4ED8` button) · The dark-theme accents fail contrast on white · THM-06, A11Y-03.
+
+## 7. Verification
 
 - Each acceptance criterion is checked by hand in the browser (keyboard, DevTools device mode at 375, 768 and 1280px) and cited by ID in the commit that implements it.
 - Interface review with the `web-design-guidelines` skill and accessibility review with the `better-accessibility` skill at the end of each phase.

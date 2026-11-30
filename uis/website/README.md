@@ -7,6 +7,8 @@ Nexova's public website: a landing page and a talent registration form, in Spani
 - Static pages with Tailwind CSS v4 utility classes and plain JavaScript; no framework.
 - Tailwind is compiled with its command-line tool: [src/input.css](src/input.css) → [css/styles.css](css/styles.css) (minified, versioned, never edited by hand).
 - Pages are linked to `css/styles.css`. Spanish pages live in this folder; their English twins live in `en/` with the same structure and `id` attributes.
+- Colours come from role tokens (`bg-surface`, `text-fg`, `text-accent`…) that follow the dark (default) and light themes; see [docs/brand/brand-identity.md](../../docs/brand/brand-identity.md).
+- Fonts are self-hosted in [fonts/](fonts/) with their licences.
 
 ## Commands
 
@@ -22,5 +24,7 @@ Run from the repository root to serve the site on port 3000 (forwarded in Codesp
 ```bash
 npx http-server uis/website -p 3000 -a 0.0.0.0
 ```
+
+While developing, add `-c-1` to disable the server's one-hour cache; otherwise the browser may keep an old `css/styles.css`. Keep the default cache for performance audits.
 
 > _Spanish version: [README.es.md](./README.es.md)._

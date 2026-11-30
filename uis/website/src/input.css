@@ -2,3 +2,164 @@
 
 /* Do not scan the generated stylesheet for classes: it would keep stale ones. */
 @source not "../css";
+
+/* `light:` styles apply only in the light theme (for exceptions such as the logo file). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Self-hosted fonts, Latin subset (licences in ../fonts). */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Brand colours by role (docs/brand/brand-identity.md, section 3): dark by default, light on request. */
+:root {
+  color-scheme: dark;
+  --nx-bg: #070b16;
+  --nx-surface: #0b1222;
+  --nx-elevated: #111a2e;
+  --nx-line: #1e293b;
+  --nx-control: #64748b;
+  --nx-fg: #f1f5f9;
+  --nx-fg-soft: #cbd5e1;
+  --nx-fg-muted: #94a3b8;
+  --nx-accent: #5eead4;
+  --nx-accent-2: #93c5fd;
+  --nx-gold: #fcd34d;
+  --nx-danger: #f87171;
+  --nx-success: #34d399;
+  --nx-on-accent: #04121a;
+  --nx-aurora-1: rgb(20 184 166 / 0.45);
+  --nx-aurora-2: rgb(59 130 246 / 0.4);
+  --nx-aurora-3: rgb(245 158 11 / 0.22);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --nx-bg: #f8fafc;
+  --nx-surface: #ffffff;
+  --nx-elevated: #f1f5f9;
+  --nx-line: #e2e8f0;
+  --nx-control: #64748b;
+  --nx-fg: #0f172a;
+  --nx-fg-soft: #334155;
+  --nx-fg-muted: #475569;
+  --nx-accent: #0f766e;
+  --nx-accent-2: #1d4ed8;
+  --nx-gold: #b45309;
+  --nx-danger: #b91c1c;
+  --nx-success: #047857;
+  --nx-on-accent: #ffffff;
+  --nx-aurora-1: rgb(20 184 166 / 0.22);
+  --nx-aurora-2: rgb(59 130 246 / 0.18);
+  --nx-aurora-3: rgb(245 158 11 / 0.14);
+}
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-bg: var(--nx-bg);
+  --color-surface: var(--nx-surface);
+  --color-elevated: var(--nx-elevated);
+  --color-line: var(--nx-line);
+  --color-control: var(--nx-control);
+  --color-fg: var(--nx-fg);
+  --color-fg-soft: var(--nx-fg-soft);
+  --color-fg-muted: var(--nx-fg-muted);
+  --color-accent: var(--nx-accent);
+  --color-accent-2: var(--nx-accent-2);
+  --color-gold: var(--nx-gold);
+  --color-danger: var(--nx-danger);
+  --color-success: var(--nx-success);
+  --color-on-accent: var(--nx-on-accent);
+  --color-aurora-1: var(--nx-aurora-1);
+  --color-aurora-2: var(--nx-aurora-2);
+  --color-aurora-3: var(--nx-aurora-3);
+
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+
+  @keyframes aurora {
+    to {
+      transform: translate3d(4%, 3%, 0) scale(1.08);
+    }
+  }
+}
+
+/*
+  Base: one visible focus style for every interactive element (A11Y-01), and room for the
+  sticky header so anchor targets and focused elements are never hidden behind it.
+*/
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nx-accent);
+    outline-offset: 3px;
+  }
+}
+
+/*
+  Custom utilities read the --nx-* variables directly. The --color-* tokens are declared on
+  :root, where var() resolves to the dark values, so they would not follow the light theme.
+*/
+
+/* Hero background: three soft radial glows (use with motion-safe:animate-aurora). */
+@utility bg-aurora {
+  background-image:
+    radial-gradient(40% 50% at 25% 35%, var(--nx-aurora-1), transparent 70%),
+    radial-gradient(35% 45% at 70% 25%, var(--nx-aurora-2), transparent 70%),
+    radial-gradient(30% 35% at 55% 60%, var(--nx-aurora-3), transparent 70%);
+}
+
+/* Faint grid behind the hero, faded out towards the edges. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--nx-fg-muted) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--nx-fg-muted) 12%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* Card spotlight: a soft accent glow on hover and keyboard focus; the card reads the same without it. */
+@utility card-spotlight {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(320px circle at 30% 0%, color-mix(in srgb, var(--nx-accent) 16%, transparent), transparent 60%);
+  }
+
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+  }
+}
+
+/* Headline accent word: the brand gradient clipped to the text. */
+@utility text-gradient {
+  background-image: linear-gradient(90deg, var(--nx-accent), var(--nx-accent-2) 55%, var(--nx-gold));
+  background-clip: text;
+  color: transparent;
+}
