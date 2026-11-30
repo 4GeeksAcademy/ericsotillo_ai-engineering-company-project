@@ -28,7 +28,8 @@ Last updated: 2026-11-30
 - Phase 3 (Spanish registration form) started on `feature/website-form`: T-16 completed (`uis/website/application.html` with header, footer, heading and the notice for companies); T-17 to T-19 completed (the three fieldsets, the "Send" and "Clear" buttons; native validation blocks an invalid submission without JavaScript).
 - T-20 completed: error state (danger border, `.field-error` message with icon) and the hidden success panel with the briefing message.
 - T-21 completed: `uis/website/validation.js` with the message dictionary (es/en), `showError` / `clearError` and the `input`, `focusout` and `change` wiring.
-- Next: T-22 (rules for full name, email and phone).
+- T-22 completed: rules for full name, email and phone (20 cases checked, timing checked with real typing).
+- Next: T-23 (selects, years of experience and availability).
 
 ## Next
 

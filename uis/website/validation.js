@@ -42,8 +42,23 @@ const messages = MESSAGES[document.documentElement.lang];
 const form = document.getElementById("registro");
 const dirty = new Set();
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE = /^\+\d{1,3}(?:[\s-]?\d){6,14}$/;
+
+function value(name) {
+  return form.elements[name].value.trim();
+}
+
+function check(valid, name) {
+  return valid ? "" : messages[name];
+}
+
 /** Field rules (spec, section 7.2): each returns the error message, or "" when the value is valid. */
-const rules = {};
+const rules = {
+  "full-name": () => check(value("full-name").split(/\s+/).length >= 2, "full-name"),
+  email: () => check(EMAIL.test(value("email")), "email"),
+  phone: () => check(PHONE.test(value("phone")), "phone"),
+};
 
 /** Validate one field by name, show or clear its error, and tell whether it is valid. */
 export function validateField(name) {
