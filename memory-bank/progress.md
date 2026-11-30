@@ -38,7 +38,8 @@ Last updated: 2026-11-30
 - Phase 3 merged into `feature/public-website` (PR #7).
 - Phase 4 (English version) started on `feature/website-english`: T-30 completed (`uis/website/en/index.html`, built from the Spanish page with the English briefing's copy; only the four navigation anchors change, following LND-03).
 - T-31 completed: `uis/website/en/application.html`; `validation.js` shows the English messages from `<html lang="en">` without changes.
-- Next: T-32 (language switcher and `hreflang` links on the four pages).
+- T-32 completed: language switcher (a plain link to the twin page) and `hreflang` links (`es`, `en`, `x-default`) on the four pages; below 640px the header controls shrink so they fit one row at 320px.
+- Next: T-33 (check the twin structure: same `id`, `name` and option values).
 
 ## Next
 
