@@ -100,11 +100,12 @@
 
     <section id="servicios" class="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="servicios-titulo">
       <h2 id="servicios-titulo" class="text-3xl font-semibold tracking-tight md:text-4xl">Servicios</h2>
-      <figure class="relative mt-8 overflow-hidden rounded-[1.375rem] border border-line">
-        <img src="img/services-consulting-1280.webp" srcset="img/services-consulting-640.webp 640w, img/services-consulting-1280.webp 1280w" sizes="(min-width: 1152px) 1088px, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt="Consultor revisando documentos con un equipo de trabajo" class="aspect-[16/9] w-full object-cover object-[50%_25%] saturate-90 md:aspect-[4/1]">
-        <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-bg/70 to-transparent" aria-hidden="true"></div>
-      </figure>
-      <div class="mt-6 grid gap-5 md:grid-cols-3">
+      <!-- The photo is one more tile of the grid: 2x2 from md, one row of four from xl. From md it fills its tile, so the crop follows the tile's shape. -->
+      <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <figure class="relative overflow-hidden rounded-[1.125rem] border border-line">
+          <img src="img/services-consulting-1280.webp" srcset="img/services-consulting-640.webp 640w, img/services-consulting-1280.webp 1280w" sizes="(min-width: 1280px) 480px, (min-width: 768px) 50vw, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt="Consultor revisando documentos con un equipo de trabajo" class="aspect-[16/9] w-full object-cover object-[50%_25%] saturate-90 md:absolute md:inset-0 md:aspect-auto md:size-full md:object-[52%_35%] xl:object-[52%_50%]">
+          <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-bg/70 to-transparent" aria-hidden="true"></div>
+        </figure>
         <article class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-6">
           <span class="grid size-12 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
             <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><circle cx="10.5" cy="8.75" r="2.25"/><path d="M6.9 14.6a4.1 3.6 0 0 1 7.2 0"/><path d="M15.6 15.6 20.5 20.5"/></svg>
