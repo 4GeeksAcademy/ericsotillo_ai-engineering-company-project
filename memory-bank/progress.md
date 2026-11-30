@@ -26,7 +26,8 @@ Last updated: 2026-11-30
 - T-05 completed: role colour tokens for both themes, self-hosted fonts with their licences, aurora, grid and gradient-text utilities in `uis/website/src/input.css`. Phase 1 (brand and design system) is complete.
 - Phase 2 (Spanish landing page) complete: T-06 to T-14, T-38 (theme button) and T-15 (review at 375, 768 and 1280px, keyboard order and interface guidelines). Merged into `feature/public-website` (PR #6).
 - Phase 3 (Spanish registration form) started on `feature/website-form`: T-16 completed (`uis/website/application.html` with header, footer, heading and the notice for companies); T-17 to T-19 completed (the three fieldsets, the "Send" and "Clear" buttons; native validation blocks an invalid submission without JavaScript).
-- Next: T-20 (form states: focus, error and success).
+- T-20 completed: error state (danger border, `.field-error` message with icon) and the hidden success panel with the briefing message.
+- Next: T-21 (`validation.js`: messages, `showError` / `clearError` and event wiring).
 
 ## Next
 

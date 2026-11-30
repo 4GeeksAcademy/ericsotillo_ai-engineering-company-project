@@ -68,20 +68,20 @@
           <div class="clear-both grid gap-5 pt-6 sm:grid-cols-2">
             <div class="sm:col-span-2">
               <label for="full-name" class="block text-sm font-medium text-fg-soft">Nombre completo <span class="text-accent" aria-hidden="true">*</span></label>
-              <input type="text" id="full-name" name="full-name" autocomplete="name" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+              <input type="text" id="full-name" name="full-name" autocomplete="name" required class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg">
             </div>
             <div>
               <label for="email" class="block text-sm font-medium text-fg-soft">Email <span class="text-accent" aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+              <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg">
             </div>
             <div>
               <label for="phone" class="block text-sm font-medium text-fg-soft">Teléfono <span class="text-accent" aria-hidden="true">*</span></label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-hint" class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-hint" class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg">
               <p id="phone-hint" class="mt-2 text-sm text-fg-muted">Formato: +[código país] [número] (ej: +34 612 345 678)</p>
             </div>
             <div class="sm:col-span-2">
               <label for="country" class="block text-sm font-medium text-fg-soft">País de residencia <span class="text-accent" aria-hidden="true">*</span></label>
-              <select id="country" name="country" autocomplete="country" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface select-chevron py-3 pl-4 pr-10 text-fg sm:w-1/2">
+              <select id="country" name="country" autocomplete="country" required class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface select-chevron py-3 pl-4 pr-10 text-fg sm:w-1/2">
                 <option value="">Selecciona una opción</option>
                 <option value="ES">España</option>
                 <option value="US">Estados Unidos</option>
@@ -96,11 +96,11 @@
           <div class="clear-both grid gap-5 pt-6 sm:grid-cols-2">
             <div>
               <label for="years-experience" class="block text-sm font-medium text-fg-soft">Años de experiencia <span class="text-accent" aria-hidden="true">*</span></label>
-              <input type="number" id="years-experience" name="years-experience" min="0" max="50" step="1" inputmode="numeric" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+              <input type="number" id="years-experience" name="years-experience" min="0" max="50" step="1" inputmode="numeric" required class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg">
             </div>
             <div>
               <label for="sector" class="block text-sm font-medium text-fg-soft">Sector de interés <span class="text-accent" aria-hidden="true">*</span></label>
-              <select id="sector" name="sector" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface select-chevron py-3 pl-4 pr-10 text-fg">
+              <select id="sector" name="sector" required class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface select-chevron py-3 pl-4 pr-10 text-fg">
                 <option value="">Selecciona una opción</option>
                 <option value="technology">Tecnología</option>
                 <option value="retail">Retail</option>
@@ -111,7 +111,7 @@
             </div>
             <div>
               <label for="english-level" class="block text-sm font-medium text-fg-soft">Nivel de inglés <span class="text-accent" aria-hidden="true">*</span></label>
-              <select id="english-level" name="english-level" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface select-chevron py-3 pl-4 pr-10 text-fg">
+              <select id="english-level" name="english-level" required class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface select-chevron py-3 pl-4 pr-10 text-fg">
                 <option value="">Selecciona una opción</option>
                 <option value="basic">Básico</option>
                 <option value="intermediate">Intermedio</option>
@@ -123,19 +123,19 @@
             <fieldset id="availability-group" class="sm:col-span-2">
               <legend class="text-sm font-medium text-fg-soft">Disponibilidad <span class="text-accent" aria-hidden="true">*</span></legend>
               <div class="mt-2 grid gap-3 sm:grid-cols-2">
-                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10 has-[[aria-invalid=true]]:border-danger">
                   <input type="radio" id="availability-immediate" name="availability" value="immediate" required class="size-4 accent-accent">
                   Inmediata
                 </label>
-                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10 has-[[aria-invalid=true]]:border-danger">
                   <input type="radio" id="availability-1-month" name="availability" value="1-month" required class="size-4 accent-accent">
                   1 mes
                 </label>
-                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10 has-[[aria-invalid=true]]:border-danger">
                   <input type="radio" id="availability-2-3-months" name="availability" value="2-3-months" required class="size-4 accent-accent">
                   2-3 meses
                 </label>
-                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10 has-[[aria-invalid=true]]:border-danger">
                   <input type="radio" id="availability-exploring" name="availability" value="exploring" required class="size-4 accent-accent">
                   Solo explorando
                 </label>
@@ -143,7 +143,7 @@
             </fieldset>
             <div class="sm:col-span-2">
               <label for="linkedin" class="block text-sm font-medium text-fg-soft">LinkedIn (URL del perfil) <span class="font-normal text-fg-muted">(opcional)</span></label>
-              <input type="url" id="linkedin" name="linkedin" autocomplete="url" spellcheck="false" class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+              <input type="url" id="linkedin" name="linkedin" autocomplete="url" spellcheck="false" class="mt-2 block min-h-12 w-full rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg">
             </div>
           </div>
         </fieldset>
@@ -154,7 +154,7 @@
             <div>
               <label for="comments" class="block text-sm font-medium text-fg-soft">Comentarios adicionales <span class="font-normal text-fg-muted">(opcional)</span></label>
               <!-- maxlength keeps the limit without JavaScript; validation.js removes it to show the counter and the message (plan, VAL-08). -->
-              <textarea id="comments" name="comments" rows="5" maxlength="500" aria-describedby="comments-counter" class="mt-2 block w-full resize-y rounded-xl border border-control bg-surface px-4 py-3 text-fg"></textarea>
+              <textarea id="comments" name="comments" rows="5" maxlength="500" aria-describedby="comments-counter" class="mt-2 block w-full resize-y rounded-xl border border-control aria-invalid:border-danger bg-surface px-4 py-3 text-fg"></textarea>
               <p id="comments-counter" class="mt-2 text-sm text-fg-muted tabular-nums">Máximo 500 caracteres</p>
             </div>
             <div>
@@ -171,6 +171,16 @@
           <button type="reset" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-control bg-surface px-6 py-3 font-medium text-fg transition-colors hover:border-fg-muted">Limpiar</button>
         </div>
       </form>
+
+      <!-- Success message (FRM-08): form-steps.js hides the form, shows this region and focuses its heading. -->
+      <section id="registro-exito" role="status" aria-labelledby="exito-titulo" class="mt-10 rounded-[1.375rem] border border-success/40 bg-elevated p-6 md:p-10" hidden>
+        <span class="grid size-12 place-items-center rounded-xl border border-success/30 bg-success/10 text-success" aria-hidden="true">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.75 2.75L16 10"/></svg>
+        </span>
+        <h2 id="exito-titulo" tabindex="-1" class="mt-5 focus:outline-none text-2xl font-semibold tracking-tight md:text-3xl">¡Gracias por tu interés en <span translate="no">Nexova</span>!</h2>
+        <p class="mt-4 text-lg leading-relaxed text-pretty text-fg-soft">Hemos recibido tu información. Nuestro equipo de selección la revisará y te contactaremos en caso de que tu perfil encaje con alguna de nuestras oportunidades actuales o futuras.</p>
+        <p class="mt-4 leading-relaxed text-pretty text-fg-soft">Mientras tanto, síguenos en <a href="https://linkedin.com/company/nexova" class="font-medium text-accent underline underline-offset-4">LinkedIn</a> para estar al día de nuestras vacantes y contenido sobre desarrollo profesional.</p>
+      </section>
     </div>
   </main>
 
