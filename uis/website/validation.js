@@ -58,7 +58,18 @@ const rules = {
   "full-name": () => check(value("full-name").split(/\s+/).length >= 2, "full-name"),
   email: () => check(EMAIL.test(value("email")), "email"),
   phone: () => check(PHONE.test(value("phone")), "phone"),
+  country: () => check(value("country") !== "", "country"),
+  "years-experience": () => check(isYears(value("years-experience")), "years-experience"),
+  sector: () => check(value("sector") !== "", "sector"),
+  "english-level": () => check(value("english-level") !== "", "english-level"),
+  availability: () => check(value("availability") !== "", "availability"),
 };
+
+/** A whole number from 0 to 50. An empty value is not 0: Number("") would turn it into 0. */
+function isYears(text) {
+  const years = Number(text);
+  return text !== "" && Number.isInteger(years) && years >= 0 && years <= 50;
+}
 
 /** Validate one field by name, show or clear its error, and tell whether it is valid. */
 export function validateField(name) {

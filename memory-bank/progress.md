@@ -29,7 +29,8 @@ Last updated: 2026-11-30
 - T-20 completed: error state (danger border, `.field-error` message with icon) and the hidden success panel with the briefing message.
 - T-21 completed: `uis/website/validation.js` with the message dictionary (es/en), `showError` / `clearError` and the `input`, `focusout` and `change` wiring.
 - T-22 completed: rules for full name, email and phone (20 cases checked, timing checked with real typing).
-- Next: T-23 (selects, years of experience and availability).
+- T-23 completed: rules for the selects, years of experience and availability.
+- Next: T-24 (LinkedIn, comments with its counter, data policy).
 
 ## Next
 
