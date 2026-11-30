@@ -50,7 +50,7 @@ No finding required a code change.
 
 ## T-36 · Performance on the public URL
 
-**PageSpeed Insights could not measure the site.** A public Codespaces port first shows GitHub's warning page for development ports, and a visitor must click to continue. PageSpeed Insights cannot click, so its run scored that warning page, not the Nexova pages. PERF-01 therefore uses the fallback the course allows: Lighthouse in Chrome DevTools on the same public URL, with a screenshot.
+**PageSpeed Insights could not measure the site.** A public Codespaces port first shows GitHub's warning page for development ports, and a visitor must click to continue. PageSpeed Insights cannot click, so its run scored that warning page, not the Nexova pages. PERF-01 therefore uses its fallback: Lighthouse in Chrome DevTools on the same public URL, with a screenshot.
 
 Lighthouse 13.5.0 in Chrome DevTools, Navigation mode, mobile (simulated Slow 4G and 4x CPU slowdown), on `https://bookish-space-orbit-66vxjjpw999f5x46-3000.app.github.dev/`, 2026-11-30. Each page name links to its full report.
 
