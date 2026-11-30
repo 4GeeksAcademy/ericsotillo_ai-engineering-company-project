@@ -125,6 +125,8 @@ Outline icons on a 24px grid, 1.75 stroke, rounded caps and joins, drawn in SVG,
 | [service-headhunting.svg](icons/service-headhunting.svg) | Executive headhunting: a magnifying glass with a person inside |
 | [service-support.svg](icons/service-support.svg) | Customer support outsourcing: a headset with a microphone |
 | [service-training.svg](icons/service-training.svg) | Corporate training: a presentation board with a rising line |
+| [contact-email.svg](icons/contact-email.svg) | Contact by email: an envelope |
+| [contact-phone.svg](icons/contact-phone.svg) | Contact by phone: a handset |
 
 The favicon is the logo icon, [nexova-icon.svg](logo/nexova-icon.svg).
 
