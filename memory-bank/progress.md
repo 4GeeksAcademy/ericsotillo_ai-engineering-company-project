@@ -40,7 +40,11 @@ Last updated: 2026-11-30
 - T-31 completed: `uis/website/en/application.html`; `validation.js` shows the English messages from `<html lang="en">` without changes.
 - T-32 completed: language switcher (a plain link to the twin page) and `hreflang` links (`es`, `en`, `x-default`) on the four pages; below 640px the header controls shrink so they fit one row at 320px.
 - T-33 completed: both pairs have the same tags, ids (except the four LND-03 anchors), field names and option values; INV-03 reworded to say so. Phase 4 (English version) is complete.
-- Next: pull request of `feature/website-english` into `feature/public-website`, then phase 5 (audit and delivery, T-34 onwards).
+- Phase 4 merged into `feature/public-website` (PR #8).
+- Phase 5 (audit and delivery) started on `chore/website-audit`: T-34 completed (W3C Nu HTML checker: 0 messages on the four pages; Schema.org validator: one `Organization`, 0 errors and 0 warnings on both landing pages; both validators shown to flag a deliberately broken input).
+- T-35 completed: Lighthouse 13.6.0 (local, mobile) scores 99–100 in Performance and 100 in Accessibility, Best practices and SEO on the four pages; no finding required a change. Results and decisions in [docs/content/web/tests/audit-report.md](../docs/content/web/tests/audit-report.md).
+- T-36 completed: PageSpeed Insights only reached the Codespaces port warning page, so PERF-01 uses the allowed fallback, Lighthouse 13.5.0 in Chrome DevTools on the public URL (mobile): Performance 97–100, Accessibility and Best practices 100, SEO 63 only because Codespaces sends `X-Robots-Tag: noindex`. Reports and screenshot in [docs/content/web/tests/](../docs/content/web/tests/audit-report.md). Phase 5 (audit and delivery) is complete.
+- Next: pull request `chore/website-audit` into `feature/public-website`, then the final pull request into `main` with the public URL and the screenshot.
 
 ## Next
 

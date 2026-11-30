@@ -68,4 +68,4 @@ The *order*: atomic tasks, each with one verifiable result. They implement [plan
 | --- | --- | --- |
 | T-34 | Validate the HTML (HyperText Markup Language) with the W3C (World Wide Web Consortium) validator and the JSON-LD with the Schema.org validator | SEO-03 |
 | T-35 | Run Lighthouse on the four pages and fix the findings | A11Y-*, PERF-03 |
-| T-36 | Serve the site on a public Codespaces URL and record the PageSpeed Insights score | PERF-01 |
+| T-36 | Serve the site on a public Codespaces URL and record the PageSpeed Insights score (or the DevTools Lighthouse fallback) | PERF-01 |
