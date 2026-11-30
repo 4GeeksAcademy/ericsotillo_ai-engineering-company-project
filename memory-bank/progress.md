@@ -35,7 +35,12 @@ Last updated: 2026-11-30
 - T-25 completed: submission validates every field, focuses the first error with its label visible and shows the success message; the mobile header lost 12px of empty space that hid that label.
 - T-26 completed: "Clear" removes every error, resets the counter and the typed-in fields, and focuses the first field.
 - T-29 completed: keyboard walk (21 stops, visible focus), accessible names and descriptions, 320px reflow and 200% zoom on both pages, accessibility review skill (no high or medium findings; three low ones fixed) and a Windows Narrator test by the developer, which confirmed the error announcement pattern. Phase 3 (Spanish registration form) is complete, with landing page refinements made during the developer's review.
-- Next: pull request of `feature/website-form` into `feature/public-website`, then phase 4 (English version, T-30 onwards).
+- Phase 3 merged into `feature/public-website` (PR #7).
+- Phase 4 (English version) started on `feature/website-english`: T-30 completed (`uis/website/en/index.html`, built from the Spanish page with the English briefing's copy; only the four navigation anchors change, following LND-03).
+- T-31 completed: `uis/website/en/application.html`; `validation.js` shows the English messages from `<html lang="en">` without changes.
+- T-32 completed: language switcher (a plain link to the twin page) and `hreflang` links (`es`, `en`, `x-default`) on the four pages; below 640px the header controls shrink so they fit one row at 320px.
+- T-33 completed: both pairs have the same tags, ids (except the four LND-03 anchors), field names and option values; INV-03 reworded to say so. Phase 4 (English version) is complete.
+- Next: pull request of `feature/website-english` into `feature/public-website`, then phase 5 (audit and delivery, T-34 onwards).
 
 ## Next
 
