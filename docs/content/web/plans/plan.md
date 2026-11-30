@@ -15,8 +15,7 @@ uis/website/
 ├── en/
 │   ├── index.html        landing (en)
 │   └── application.html  registration (en)
-├── validation.js         validation rules and messages (es, en)
-├── form-steps.js         steps, review and submission flow
+├── validation.js         validation rules, messages (es, en) and submission
 ├── nav.js                mobile menu
 ├── theme.js              theme button
 ├── img/                  logo, icons, photos, favicon (copies from docs/brand/)
@@ -37,11 +36,9 @@ uis/website/
 
 ## 3. Registration form
 
-- **Built in two increments.** First the three fieldsets on one page with full validation; then `form-steps.js` turns them into steps with a review · The first increment already meets the deliverable and makes the second easier to test · FRM-02 to FRM-10.
-- **One `<form>`; steps only hide and show its fieldsets (`hidden`)** · Values stay in the page when moving back and forth, with no storage · FRM-06, INV-05.
+- **One page with the three groups visible, no steps and no review step** · Eleven fields in three titled groups can be seen at once, so a review repeats what is on screen; steps would add focus handling between groups, errors hidden in earlier groups and one more script, without a clear gain for the user. Replaces the earlier "three steps plus a review" decision (developer decision, 2026-11-30) · FRM-02, FRM-08, VAL-16.
 - **No browser storage (`sessionStorage`, `localStorage`)** · Entered data is personal data; a reload starts an empty form · INV-05.
 - **`novalidate` on the form, set by the script** · Custom messages replace the browser's pop-ups only when JavaScript runs; without it, native validation still blocks invalid data · FRM-10, VAL-10.
-- **Review step built from `FormData`**, with an "Edit" button per group · A single source of the entered values · FRM-07.
 - **Success shown in place**: the form is replaced by the message inside a `role="status"` region, and focus moves to its heading · Simpler than a modal dialog and announced to screen readers · FRM-08.
 - **Errors announced through `aria-describedby` and focus on the first invalid field**, not `role="alert"` on every message · Field errors are tied to their control; one alert per field would interrupt the reader repeatedly · VAL-10, A11Y-01. **To be confirmed** with a screen-reader test (task T-29).
 
@@ -57,7 +54,7 @@ uis/website/
 | VAL-08 | `maxlength="500"` in the HTML, so the limit holds without JavaScript (FRM-10); the script removes it, like `novalidate`, so the rule and its message can apply. The counter shows `length/500` and, above the limit, the excess ("520/500 caracteres · sobran 20"); the briefing's message keeps its literal "(quedan X)" with X never below 0. Without JavaScript the counter reads "Máximo 500 caracteres" (developer request, 2026-11-30) |
 
 - **Timing with three events per field**: `blur` validates format only if the field was typed in (a `dirty` set per form), `change` validates selects, radios and the checkbox, and `input` re-validates only fields that already show an error, plus the comments counter on every keystroke · "Late to warn, early to reward": no errors while typing or tabbing through, immediate relief once fixed; the comments limit is numeric and visible, so it warns at once · VAL-12 to VAL-16, VAL-08.
-- **One validation function per rule, reused by every event, "Next" and the confirmation** · A single source of each rule, so the timing never changes the result · VAL-01 to VAL-09, VAL-16.
+- **One validation function per rule, reused by every event and by the submission** · A single source of each rule, so the timing never changes the result · VAL-01 to VAL-09, VAL-16.
 - **Messages in one dictionary `{ es: {...}, en: {...} }` selected by `document.documentElement.lang`** · One file for both languages, so the twins cannot diverge · I18N-02.
 
 ## 5. Brand and imagery

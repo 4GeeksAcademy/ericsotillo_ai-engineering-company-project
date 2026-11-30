@@ -31,6 +31,7 @@ Last updated: 2026-11-30
 - T-22 completed: rules for full name, email and phone (20 cases checked, timing checked with real typing).
 - T-23 completed: rules for the selects, years of experience and availability.
 - T-24 completed: rules for LinkedIn, comments (live counter, negative above 500) and the data policy. Every field now has its rule.
+- Developer decision (2026-11-30): the form stays on one page, without steps or a review step; FRM-04 to FRM-07, T-27 and T-28 are withdrawn in the [plan documents](../docs/content/web/plans/plan.md).
 - Next: T-25 (submission: `novalidate`, focus on the first error, success message).
 
 ## Next

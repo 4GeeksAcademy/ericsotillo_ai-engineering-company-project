@@ -4,7 +4,7 @@
  * - leaving a text field validates it, but only if the user typed in it (focusout);
  * - changing a select, radio or checkbox validates it (change);
  * - typing in a field that already shows an error validates it again (input).
- * Empty required fields are reported only on "Next" and on submission (VAL-13, VAL-16).
+ * Empty required fields are reported only on submission (VAL-13, VAL-16).
  */
 const MESSAGES = {
   es: {

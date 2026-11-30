@@ -84,13 +84,13 @@ Labels, options and messages: briefing › Talent registration form fields. The 
 - **FRM-01** The registration page shall show, before the form, the notice for companies of briefing › Specific restriction, with the email as a `mailto:` link.
 - **FRM-02** The form shall group its fields in three `<fieldset>` elements with a `<legend>`: contact details (`full-name`, `email`, `phone`, `country`), professional background (`years-experience`, `sector`, `english-level`, `availability`, `linkedin`) and final details (`comments`, `data-policy`).
 - **FRM-03** Every field shall have a visible `<label>` bound with `for`; required fields shall carry the `required` attribute and a visible marker explained once in the form.
-- **FRM-04** While JavaScript is available, the form shall show one group at a time, with a progress indicator that marks the current step (`aria-current="step"`).
-- **FRM-05** When "Next" is activated, the form shall validate the current group; if any field is invalid, then it shall stay on the group and move focus to the first invalid field.
-- **FRM-06** When "Back" is activated or the user returns to a group, the values already entered shall be preserved.
-- **FRM-07** When the last group is valid, the form shall show a review of all entered values, each group with an "Edit" action that returns to it.
-- **FRM-08** When the submission is confirmed from the review, the form shall be replaced by the success message of briefing › Success message, announced to screen readers and with focus on its heading.
-- **FRM-09** When "Clear" is activated, the form shall empty every field, remove every error, reset the comments counter to 500 and return to the first group.
-- **FRM-10** If JavaScript is unavailable, then all groups shall be visible and the browser's native validation shall prevent an invalid submission.
+- **FRM-04** Withdrawn (2026-11-30): the form stays on one page with its three groups visible (plan, section 3); the ID is not reused.
+- **FRM-05** Withdrawn (2026-11-30): the form stays on one page with its three groups visible (plan, section 3); the ID is not reused.
+- **FRM-06** Withdrawn (2026-11-30): the form stays on one page with its three groups visible (plan, section 3); the ID is not reused.
+- **FRM-07** Withdrawn (2026-11-30): the form stays on one page with its three groups visible (plan, section 3); the ID is not reused.
+- **FRM-08** When the form is submitted and every field is valid, the form shall be replaced by the success message of briefing › Success message, announced to screen readers and with focus on its heading.
+- **FRM-09** When "Clear" is activated, the form shall empty every field, remove every error, reset the comments counter and move focus to the first field.
+- **FRM-10** If JavaScript is unavailable, then the browser's native validation shall prevent an invalid submission.
 
 ## 7. Validation (VAL)
 
@@ -99,10 +99,10 @@ Messages: briefing › Expected error messages, in the page language.
 ### 7.1 Timing
 
 - **VAL-12** When the user leaves a text, email, phone, number or URL field (blur) with a value that breaks its rule, the site shall show the field's error.
-- **VAL-13** When the user leaves an empty required field without having typed in it, the site shall not show an error; required errors appear on "Next" and on submission.
+- **VAL-13** When the user leaves an empty required field without having typed in it, the site shall not show an error; required errors appear on submission.
 - **VAL-14** When the user changes a select, radio or checkbox, the site shall validate that field.
 - **VAL-15** While a field shows an error, the site shall validate it again on every change and remove the error as soon as the value is valid.
-- **VAL-16** When "Next" is activated or the submission is confirmed, the site shall validate every field of the affected groups, show all their errors and move focus to the first invalid field; if that field is in an earlier group, it shall show that group first.
+- **VAL-16** When the form is submitted, the site shall validate every field, show all their errors and move focus to the first invalid field.
 
 ### 7.2 Rules
 
