@@ -24,7 +24,7 @@ Last updated: 2026-11-30
 - Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)); T-02 (logo: symbol, horizontal logo and icon in [docs/brand/logo/](../docs/brand/logo/)); T-03 (service icons in [docs/brand/icons/](../docs/brand/icons/); the logo icon is the favicon); T-04 (two licensed photos in [docs/brand/photos/](../docs/brand/photos/), for the talent and services sections).
 - Specification updated with a light/dark theme switch (developer request, approved 2026-11-30); T-37 (light palette and role-based tokens in the brand guide) completed.
 - T-05 completed: role colour tokens for both themes, self-hosted fonts with their licences, aurora, grid and gradient-text utilities in `uis/website/src/input.css`. Phase 1 (brand and design system) is complete.
-- Phase 2 (Spanish landing page) in progress. Completed: T-06 (document head with Schema.org markup), T-07 (skip link, sticky header with logo and navigation), T-08 (mobile menu), T-38 (theme button), T-09 (hero), T-10 (services), T-11 (why Nexova), T-12 (talent), T-13 (contact).
+- Phase 2 (Spanish landing page) in progress. Completed: T-06 (document head with Schema.org markup), T-07 (skip link, sticky header with logo and navigation), T-08 (mobile menu), T-38 (theme button), T-09 (hero), T-10 (services), T-11 (why Nexova), T-12 (talent), T-13 (contact), T-14 (footer).
 
 ## Next
 
