@@ -91,7 +91,64 @@
           </div>
         </fieldset>
 
-        <!-- T-18 and T-19: professional background and final details. -->
+        <fieldset class="rounded-[1.375rem] border border-line bg-elevated p-6 md:p-8">
+          <legend class="float-left w-full text-xl font-semibold tracking-tight">Experiencia profesional</legend>
+          <div class="clear-both grid gap-5 pt-6 sm:grid-cols-2">
+            <div>
+              <label for="years-experience" class="block text-sm font-medium text-fg-soft">Años de experiencia <span class="text-accent" aria-hidden="true">*</span></label>
+              <input type="number" id="years-experience" name="years-experience" min="0" max="50" step="1" inputmode="numeric" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+            </div>
+            <div>
+              <label for="sector" class="block text-sm font-medium text-fg-soft">Sector de interés <span class="text-accent" aria-hidden="true">*</span></label>
+              <select id="sector" name="sector" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+                <option value="">Selecciona una opción</option>
+                <option value="technology">Tecnología</option>
+                <option value="retail">Retail</option>
+                <option value="financial-services">Servicios Financieros</option>
+                <option value="consulting">Consultoría</option>
+                <option value="other">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label for="english-level" class="block text-sm font-medium text-fg-soft">Nivel de inglés <span class="text-accent" aria-hidden="true">*</span></label>
+              <select id="english-level" name="english-level" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+                <option value="">Selecciona una opción</option>
+                <option value="basic">Básico</option>
+                <option value="intermediate">Intermedio</option>
+                <option value="advanced">Avanzado</option>
+                <option value="native">Nativo</option>
+              </select>
+            </div>
+            <!-- Radio group: its own fieldset, so the question is read with each option. -->
+            <fieldset id="availability-group" class="sm:col-span-2">
+              <legend class="text-sm font-medium text-fg-soft">Disponibilidad <span class="text-accent" aria-hidden="true">*</span></legend>
+              <div class="mt-2 grid gap-3 sm:grid-cols-2">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                  <input type="radio" id="availability-immediate" name="availability" value="immediate" required class="size-4 accent-accent">
+                  Inmediata
+                </label>
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                  <input type="radio" id="availability-1-month" name="availability" value="1-month" required class="size-4 accent-accent">
+                  1 mes
+                </label>
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                  <input type="radio" id="availability-2-3-months" name="availability" value="2-3-months" required class="size-4 accent-accent">
+                  2-3 meses
+                </label>
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-control bg-surface px-4 py-3 has-checked:border-accent has-checked:bg-accent/10">
+                  <input type="radio" id="availability-exploring" name="availability" value="exploring" required class="size-4 accent-accent">
+                  Solo explorando
+                </label>
+              </div>
+            </fieldset>
+            <div class="sm:col-span-2">
+              <label for="linkedin" class="block text-sm font-medium text-fg-soft">LinkedIn (URL del perfil) <span class="font-normal text-fg-muted">(opcional)</span></label>
+              <input type="url" id="linkedin" name="linkedin" autocomplete="url" spellcheck="false" class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- T-19: final details, counter and buttons. -->
       </form>
     </div>
   </main>
