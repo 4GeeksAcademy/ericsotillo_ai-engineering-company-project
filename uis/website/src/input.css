@@ -207,6 +207,18 @@
   }
 }
 
+/*
+  Photo fading into the section: a mask makes the image itself transparent, so it blends with
+  whatever is behind it in both themes. fade-b fades downwards, fade-r to the right.
+*/
+@utility fade-b {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+@utility fade-r {
+  mask-image: linear-gradient(to right, #000 45%, transparent 95%);
+}
+
 /* Headline accent word: the brand gradient clipped to the text. */
 @utility text-gradient {
   background-image: linear-gradient(90deg, var(--nx-accent), var(--nx-accent-2) 55%, var(--nx-gold));
