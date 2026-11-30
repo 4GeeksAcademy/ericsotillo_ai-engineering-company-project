@@ -1,0 +1,14 @@
+{
+  "name": "@repo/website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nexova public website: landing page and talent registration form",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o css/styles.css --minify",
+    "dev": "tailwindcss -i src/input.css -o css/styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
