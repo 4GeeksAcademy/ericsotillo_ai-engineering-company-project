@@ -148,7 +148,7 @@ Dark is the brand theme; a light theme improves reading in bright light, such as
 
 ## 11. Performance (PERF)
 
-- **PERF-01** Each page shall score at least 80 for Performance in PageSpeed Insights (mobile) on the public Codespaces URL; target 90.
+- **PERF-01** Each page shall score at least 80 for Performance in PageSpeed Insights (mobile) on the public Codespaces URL; target 90. If PageSpeed Insights cannot reach the pages (for example, behind the Codespaces port warning page), Lighthouse in Chrome DevTools on the same URL, with a screenshot, is the evidence.
 - **PERF-02** Raster images shall be WebP with explicit `width` and `height`; images below the first screen shall load lazily.
 - **PERF-03** Each page shall load without errors in the browser console.
 

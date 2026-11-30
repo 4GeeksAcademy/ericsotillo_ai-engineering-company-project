@@ -11,7 +11,7 @@ Last updated: 2026-11-30
 | W3C Nu HTML checker | 4 | 0 errors, 0 warnings | SEO-02 |
 | Schema.org validator | 2 landing pages | 1 `Organization`, 0 errors, 0 warnings | SEO-03 |
 | Lighthouse 13.6.0 (local, mobile) | 4 | Performance 99–100; Accessibility, Best practices and SEO 100 | A11Y-*, PERF-03 |
-| PageSpeed Insights (public URL, mobile) | 4 | Pending (T-36) | PERF-01 |
+| Lighthouse 13.5.0 in Chrome DevTools (public Codespaces URL, mobile) | 4 | Performance 97–100; Accessibility and Best practices 100; SEO 63 because of a Codespaces header | PERF-01 |
 
 ## T-34 · HTML and JSON-LD validation
 
@@ -48,9 +48,37 @@ Insights that do not lower any score, and the decision on each:
 
 No finding required a code change.
 
-## T-36 · PageSpeed Insights
+## T-36 · Performance on the public URL
 
-Pending: run on the public Codespaces URL (port 3000 set to Public) for the four pages, mobile strategy. Target: at least 80, ideally 90 (PERF-01).
+**PageSpeed Insights could not measure the site.** A public Codespaces port first shows GitHub's warning page for development ports, and a visitor must click to continue. PageSpeed Insights cannot click, so its run scored that warning page, not the Nexova pages. PERF-01 therefore uses the fallback the course allows: Lighthouse in Chrome DevTools on the same public URL, with a screenshot.
+
+Lighthouse 13.5.0 in Chrome DevTools, Navigation mode, mobile (simulated Slow 4G and 4x CPU slowdown), on `https://bookish-space-orbit-66vxjjpw999f5x46-3000.app.github.dev/`, 2026-11-30. Each page name links to its full report.
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| [`/`](lighthouse-mobile-es-index.html) | 100 | 100 | 100 | 63 |
+| [`/application.html`](lighthouse-mobile-es-application.html) | 99 | 100 | 100 | 63 |
+| [`/en/`](lighthouse-mobile-en-index.html) | 100 | 100 | 100 | 63 |
+| [`/en/application.html`](lighthouse-mobile-en-application.html) | 97 | 100 | 100 | 63 |
+
+| Page | First Contentful Paint | Largest Contentful Paint | Total Blocking Time | Cumulative Layout Shift |
+| --- | --- | --- | --- | --- |
+| `/` | 1.4 s | 1.5 s | 0 ms | 0.001 |
+| `/application.html` | 1.4 s | 1.7 s | 40 ms | 0 |
+| `/en/` | 1.3 s | 1.4 s | 0 ms | 0.001 |
+| `/en/application.html` | 1.4 s | 1.7 s | 120 ms | 0.078 |
+
+![Lighthouse in Chrome DevTools: Performance 100 for /en/ on the public Codespaces URL](lighthouse-devtools-en-index.png)
+
+Findings and the decision on each:
+
+| Finding | Cause | Decision |
+| --- | --- | --- |
+| SEO 63 on the four pages | The only failing audit is "Page is blocked from indexing": Codespaces adds `X-Robots-Tag: noindex, nofollow` to every forwarded port. The pages carry no `noindex`, and the same audit passes locally (SEO 100 in T-35) | Kept: it comes from the hosting environment, not from the site |
+| Cumulative Layout Shift 0.078 on `/en/application.html` | One shift of the form during the first paint, between 375 and 750 ms; the report gives no cause, and every filmstrip frame from 750 ms on is identical. Three new local runs of that page gave 0, the same as T-35 and as the Spanish form on Codespaces | Kept: not reproducible, and below the 0.1 "good" threshold |
+| Cache, compression, render-blocking CSS, image delivery | Same causes as in T-35 | Kept, as in T-35 |
+
+Lighthouse 13.5.0 also shows an "Agentic browsing" category, which is not part of the plan: 100 on three pages and 98 on `/en/application.html`, because of the same layout shift.
 
 ## How to repeat
 
@@ -61,4 +89,6 @@ npx http-server uis/website -p 3000 -a 0.0.0.0
 npx lighthouse@latest http://127.0.0.1:3000/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --output=html --output-path=./lighthouse-es-index.html
 ```
 
-Lighthouse reports are not versioned (about 500 KB each); this file keeps their results.
+On the public URL (T-36): in Codespaces set port 3000 to Public, open its URL in an incognito window and continue past the warning page, then in DevTools open Lighthouse, choose Navigation mode and Mobile, and analyse the page. Set the port back to Private afterwards.
+
+Local reports from the command line are not versioned; the four DevTools reports of T-36 are kept in this folder as evidence for PERF-01.
