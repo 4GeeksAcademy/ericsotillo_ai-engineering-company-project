@@ -40,7 +40,9 @@ Last updated: 2026-11-30
 - T-31 completed: `uis/website/en/application.html`; `validation.js` shows the English messages from `<html lang="en">` without changes.
 - T-32 completed: language switcher (a plain link to the twin page) and `hreflang` links (`es`, `en`, `x-default`) on the four pages; below 640px the header controls shrink so they fit one row at 320px.
 - T-33 completed: both pairs have the same tags, ids (except the four LND-03 anchors), field names and option values; INV-03 reworded to say so. Phase 4 (English version) is complete.
-- Next: pull request of `feature/website-english` into `feature/public-website`, then phase 5 (audit and delivery, T-34 onwards).
+- Phase 4 merged into `feature/public-website` (PR #8).
+- Phase 5 (audit and delivery) started on `chore/website-audit`: T-34 completed (W3C Nu HTML checker: 0 messages on the four pages; Schema.org validator: one `Organization`, 0 errors and 0 warnings on both landing pages; both validators shown to flag a deliberately broken input).
+- Next: T-35 (Lighthouse on the four pages) and T-36 (public Codespaces URL and PageSpeed Insights).
 
 ## Next
 
