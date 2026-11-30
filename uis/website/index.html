@@ -52,7 +52,7 @@
 
   <header class="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
     <!-- DOM order = focus order: logo, menu button, navigation, theme button. On mobile the navigation is moved below the first row (max-md:order-last). -->
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-3 px-5 py-3 md:gap-x-8 md:px-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-5 py-3 md:gap-x-8 md:px-8">
       <a href="./" class="mr-auto rounded-lg">
         <img src="img/nexova-logo-dark.svg" alt="Nexova" width="150" height="32" class="h-8 w-auto light:hidden">
         <img src="img/nexova-logo-light.svg" alt="Nexova" width="150" height="32" class="hidden h-8 w-auto light:block">
@@ -63,7 +63,7 @@
         <svg class="hidden size-5 group-aria-expanded:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
       <nav aria-label="Principal" class="w-full max-md:order-last md:w-auto">
-        <ul id="menu-principal" class="flex flex-col gap-1 text-[0.9375rem] font-medium max-md:data-[collapsed=true]:hidden md:flex-row md:gap-6">
+        <ul id="menu-principal" class="flex flex-col gap-1 max-md:pt-3 text-[0.9375rem] font-medium max-md:data-[collapsed=true]:hidden md:flex-row md:gap-6">
           <li><a href="#inicio" class="block rounded-md py-2 text-fg-soft transition-colors hover:text-fg md:py-0">Inicio</a></li>
           <li><a href="#servicios" class="block rounded-md py-2 text-fg-soft transition-colors hover:text-fg md:py-0">Servicios</a></li>
           <li><a href="#talento" class="block rounded-md py-2 text-fg-soft transition-colors hover:text-fg md:py-0">Talento</a></li>
@@ -98,43 +98,54 @@
       </div>
     </section>
 
-    <section id="servicios" class="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="servicios-titulo">
+    <section id="servicios" class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:pt-12" aria-labelledby="servicios-titulo">
       <h2 id="servicios-titulo" class="text-3xl font-semibold tracking-tight md:text-4xl">Servicios</h2>
-      <figure class="relative mt-8 overflow-hidden rounded-[1.375rem] border border-line">
-        <img src="img/services-consulting-1280.webp" srcset="img/services-consulting-640.webp 640w, img/services-consulting-1280.webp 1280w" sizes="(min-width: 1152px) 1088px, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt="Consultor revisando documentos con un equipo de trabajo" class="aspect-[16/9] w-full object-cover object-[50%_25%] saturate-90 md:aspect-[4/1]">
-        <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-bg/70 to-transparent" aria-hidden="true"></div>
-      </figure>
-      <div class="mt-6 grid gap-5 md:grid-cols-3">
-        <article class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-6">
-          <span class="grid size-12 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
-            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><circle cx="10.5" cy="8.75" r="2.25"/><path d="M6.9 14.6a4.1 3.6 0 0 1 7.2 0"/><path d="M15.6 15.6 20.5 20.5"/></svg>
-          </span>
-          <h3 class="mt-5 text-lg font-semibold tracking-tight">Headhunting Ejecutivo</h3>
-          <ul class="mt-3 list-disc space-y-2 pl-5 text-fg-muted marker:text-accent">
-            <li>Búsqueda y selección de perfiles ejecutivos y mandos medios</li>
-            <li>Proceso personalizado con garantía de reemplazo</li>
-          </ul>
-        </article>
-        <article class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-6">
-          <span class="grid size-12 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
-            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg>
-          </span>
-          <h3 class="mt-5 text-lg font-semibold tracking-tight">Outsourcing de Atención al Cliente</h3>
-          <ul class="mt-3 list-disc space-y-2 pl-5 text-fg-muted marker:text-accent">
-            <li>Equipos especializados para empresas tecnológicas</li>
-            <li>Formación continua y supervisión dedicada</li>
-          </ul>
-        </article>
-        <article class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-6">
-          <span class="grid size-12 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
-            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M12 16v4.5M8 20.5h8"/><path d="m7 12.5 3-3 2.5 2 4.5-4.5"/></svg>
-          </span>
-          <h3 class="mt-5 text-lg font-semibold tracking-tight">Formación Corporativa</h3>
-          <ul class="mt-3 list-disc space-y-2 pl-5 text-fg-muted marker:text-accent">
-            <li>Programas de soft skills y liderazgo</li>
-            <li>Cursos presenciales y en línea adaptados a cada organización</li>
-          </ul>
-        </article>
+      <!--
+        The photo belongs to the section, as in Talento: on top and fading downwards on small screens,
+        on the left and fading to the right from md, with the three cards rising over the faded part.
+      -->
+      <div class="mt-8 grid md:mt-6 md:grid-cols-12">
+        <figure class="relative md:col-span-6 md:col-start-1 md:row-start-1">
+          <img src="img/services-consulting-1280.webp" srcset="img/services-consulting-640.webp 640w, img/services-consulting-1280.webp 1280w" sizes="(min-width: 1152px) 544px, (min-width: 768px) 50vw, 100vw" width="1280" height="853" loading="lazy" decoding="async" alt="Consultor revisando documentos con un equipo de trabajo" class="fade-b aspect-[16/9] w-full rounded-[1.375rem] object-cover object-[50%_25%] saturate-90 md:fade-r md:absolute md:inset-0 md:aspect-auto md:size-full md:object-[66%_50%] lg:object-[58%_50%]">
+        </figure>
+        <div class="relative -mt-16 grid gap-4 px-3 sm:px-6 md:col-span-8 md:col-start-5 md:row-start-1 md:mt-0 md:gap-3 md:px-0 md:py-6 lg:col-span-7 lg:col-start-6">
+          <article class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-5">
+            <div class="flex items-center gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><circle cx="10.5" cy="8.75" r="2.25"/><path d="M6.9 14.6a4.1 3.6 0 0 1 7.2 0"/><path d="M15.6 15.6 20.5 20.5"/></svg>
+              </span>
+              <h3 class="text-lg font-semibold tracking-tight">Headhunting Ejecutivo</h3>
+            </div>
+            <ul class="mt-4 list-disc space-y-2 pl-5 text-fg-muted marker:text-accent">
+              <li>Búsqueda y selección de perfiles ejecutivos y mandos medios</li>
+              <li>Proceso personalizado con garantía de reemplazo</li>
+            </ul>
+          </article>
+          <article class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-5">
+            <div class="flex items-center gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg>
+              </span>
+              <h3 class="text-lg font-semibold tracking-tight">Outsourcing de Atención al Cliente</h3>
+            </div>
+            <ul class="mt-4 list-disc space-y-2 pl-5 text-fg-muted marker:text-accent">
+              <li>Equipos especializados para empresas tecnológicas</li>
+              <li>Formación continua y supervisión dedicada</li>
+            </ul>
+          </article>
+          <article class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-5">
+            <div class="flex items-center gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M12 16v4.5M8 20.5h8"/><path d="m7 12.5 3-3 2.5 2 4.5-4.5"/></svg>
+              </span>
+              <h3 class="text-lg font-semibold tracking-tight">Formación Corporativa</h3>
+            </div>
+            <ul class="mt-4 list-disc space-y-2 pl-5 text-fg-muted marker:text-accent">
+              <li>Programas de soft skills y liderazgo</li>
+              <li>Cursos presenciales y en línea adaptados a cada organización</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -148,7 +159,7 @@
           </li>
           <li class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-6 md:p-8">
             <strong class="block text-2xl font-semibold tracking-tight md:text-3xl">Presencia regional:</strong>
-            <span class="mt-2 block text-fg-muted">España y Estados Unidos</span>
+            <span class="mt-2 block text-fg-muted"><span class="whitespace-nowrap"><svg class="mr-1.5 inline-block h-3.5 w-[1.3125rem] rounded-[3px] align-[-0.1em] ring-1 ring-fg/15" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>España</span> y <span class="whitespace-nowrap"><svg class="mr-1.5 inline-block h-3.5 w-[1.3125rem] rounded-[3px] align-[-0.1em] ring-1 ring-fg/15" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect width="12" height="10.77" fill="#3C3B6E"/></svg>Estados Unidos</span></span>
           </li>
           <li class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-6 md:p-8">
             <strong class="block text-2xl font-semibold tracking-tight md:text-3xl"><span class="text-gradient">+500</span> procesos exitosos</strong>
@@ -156,14 +167,14 @@
           </li>
           <li class="card-spotlight rounded-[1.125rem] border border-line bg-elevated p-6 md:p-8">
             <strong class="block text-2xl font-semibold tracking-tight md:text-3xl">Especialización sectorial</strong>
-            <span class="mt-2 block text-fg-muted">en tecnología, retail y finanzas</span>
+            <span class="mt-2 block text-fg-muted">en <span class="whitespace-nowrap"><svg class="mr-1 inline-block size-[1.1em] align-[-0.2em] text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>tecnología</span>, <span class="whitespace-nowrap"><svg class="mr-1 inline-block size-[1.1em] align-[-0.2em] text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>retail</span> y <span class="whitespace-nowrap"><svg class="mr-1 inline-block size-[1.1em] align-[-0.2em] text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16V5"/></svg>finanzas</span></span>
           </li>
         </ul>
       </div>
     </section>
 
     <section id="talento" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28" aria-labelledby="talento-titulo">
-      <div class="grid overflow-hidden rounded-[1.375rem] border border-line bg-elevated md:grid-cols-2">
+      <div class="grid overflow-hidden rounded-[1.375rem] border border-line bg-elevated lg:grid-cols-2">
         <div class="relative z-10 p-8 md:p-12">
           <h2 id="talento-titulo" class="text-3xl font-semibold tracking-tight md:text-4xl">Talento</h2>
           <p class="mt-5 text-lg leading-relaxed text-pretty text-fg-soft">
@@ -173,9 +184,9 @@
             Únete a nuestro banco de talento
           </a>
         </div>
-        <figure class="relative -order-1 min-h-64 md:order-none">
-          <img src="img/talent-team-1280.webp" srcset="img/talent-team-640.webp 640w, img/talent-team-1280.webp 1280w" sizes="(min-width: 768px) 544px, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Equipo diverso conversando en una oficina con vistas a la ciudad" class="absolute inset-0 size-full object-cover saturate-90">
-          <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-elevated to-transparent to-60% md:bg-linear-to-r md:from-elevated md:via-elevated/40 md:to-transparent" aria-hidden="true"></div>
+        <figure class="relative -order-1 min-h-64 md:min-h-80 lg:order-none">
+          <img src="img/talent-team-1280.webp" srcset="img/talent-team-640.webp 640w, img/talent-team-1280.webp 1280w" sizes="(min-width: 1024px) 544px, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Equipo diverso conversando en una oficina con vistas a la ciudad" class="absolute inset-0 size-full object-cover saturate-90">
+          <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-elevated to-transparent to-60% lg:bg-linear-to-r lg:from-elevated lg:via-elevated/40 lg:to-transparent" aria-hidden="true"></div>
         </figure>
       </div>
     </section>
@@ -183,32 +194,32 @@
     <section id="contacto" class="mx-auto max-w-6xl px-5 pb-20 md:px-8 md:pb-28" aria-labelledby="contacto-titulo">
       <h2 id="contacto-titulo" class="text-3xl font-semibold tracking-tight md:text-4xl">Contacto</h2>
       <address class="mt-10 grid gap-5 not-italic sm:grid-cols-2 lg:grid-cols-3">
-        <div class="flex items-start gap-4 rounded-[1.125rem] border border-line bg-elevated p-6">
-          <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-          </span>
-          <div class="min-w-0">
-            <p class="text-sm text-fg-muted">Email</p>
-            <a href="mailto:contacto@nexova.com" class="mt-1 inline-block text-lg font-medium text-accent underline-offset-4 hover:underline">contacto@nexova.com</a>
+        <div class="rounded-[1.125rem] border border-line bg-elevated p-6">
+          <div class="flex items-center gap-3">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+            </span>
+            <p class="font-medium text-fg">Email</p>
           </div>
+          <a href="mailto:contacto@nexova.com" class="mt-4 inline-block text-lg font-medium text-accent underline-offset-4 hover:underline">contacto@<wbr>nexova.com</a>
         </div>
-        <div class="flex items-start gap-4 rounded-[1.125rem] border border-line bg-elevated p-6">
-          <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-          </span>
-          <div class="min-w-0">
-            <p class="text-sm text-fg-muted">Valencia</p>
-            <a href="tel:+34960123456" class="mt-1 inline-block text-lg font-medium whitespace-nowrap text-accent underline-offset-4 hover:underline">+34 960 123 456</a>
+        <div class="rounded-[1.125rem] border border-line bg-elevated p-6">
+          <div class="flex items-center gap-3">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            </span>
+            <p class="font-medium text-fg">Valencia<svg class="ml-2 inline-block h-3.5 w-[1.3125rem] rounded-[3px] align-[-0.1em] ring-1 ring-fg/15" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></p>
           </div>
+          <a href="tel:+34960123456" class="mt-4 inline-block text-lg font-medium whitespace-nowrap text-accent underline-offset-4 hover:underline">+34 960 123 456</a>
         </div>
-        <div class="flex items-start gap-4 rounded-[1.125rem] border border-line bg-elevated p-6">
-          <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-          </span>
-          <div class="min-w-0">
-            <p class="text-sm text-fg-muted">Miami</p>
-            <a href="tel:+13055550191" class="mt-1 inline-block text-lg font-medium whitespace-nowrap text-accent underline-offset-4 hover:underline">+1 305 555 0191</a>
+        <div class="rounded-[1.125rem] border border-line bg-elevated p-6">
+          <div class="flex items-center gap-3">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent" aria-hidden="true">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            </span>
+            <p class="font-medium text-fg">Miami<svg class="ml-2 inline-block h-3.5 w-[1.3125rem] rounded-[3px] align-[-0.1em] ring-1 ring-fg/15" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect width="12" height="10.77" fill="#3C3B6E"/></svg></p>
           </div>
+          <a href="tel:+13055550191" class="mt-4 inline-block text-lg font-medium whitespace-nowrap text-accent underline-offset-4 hover:underline">+1 305 555 0191</a>
         </div>
       </address>
     </section>
@@ -219,9 +230,9 @@
       <p>© 2025 <span translate="no">Nexova</span>. Todos los derechos reservados.</p>
       <nav aria-label="Redes sociales">
         <ul class="flex items-center gap-3">
-          <li><a href="https://linkedin.com/company/nexova" class="rounded-md text-fg-soft hover:text-fg">LinkedIn</a></li>
+          <li><a href="https://linkedin.com/company/nexova" class="inline-flex items-center gap-1.5 rounded-md py-1 text-fg-soft hover:text-fg"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13.5a2.5 2.5 0 0 1 5 0V16"/></svg>LinkedIn</a></li>
           <li aria-hidden="true">|</li>
-          <li><a href="https://instagram.com/nexova" class="rounded-md text-fg-soft hover:text-fg">Instagram</a></li>
+          <li><a href="https://instagram.com/nexova" class="inline-flex items-center gap-1.5 rounded-md py-1 text-fg-soft hover:text-fg"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>Instagram</a></li>
         </ul>
       </nav>
     </div>

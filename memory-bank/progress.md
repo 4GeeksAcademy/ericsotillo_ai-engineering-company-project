@@ -24,8 +24,18 @@ Last updated: 2026-11-30
 - Completed tasks: T-01 (brand identity guide, "night aurora" direction, in [docs/brand/brand-identity.md](../docs/brand/brand-identity.md)); T-02 (logo: symbol, horizontal logo and icon in [docs/brand/logo/](../docs/brand/logo/)); T-03 (service icons in [docs/brand/icons/](../docs/brand/icons/); the logo icon is the favicon); T-04 (two licensed photos in [docs/brand/photos/](../docs/brand/photos/), for the talent and services sections).
 - Specification updated with a light/dark theme switch (developer request, approved 2026-11-30); T-37 (light palette and role-based tokens in the brand guide) completed.
 - T-05 completed: role colour tokens for both themes, self-hosted fonts with their licences, aurora, grid and gradient-text utilities in `uis/website/src/input.css`. Phase 1 (brand and design system) is complete.
-- Phase 2 (Spanish landing page) complete: T-06 to T-14, T-38 (theme button) and T-15 (review at 375, 768 and 1280px, keyboard order and interface guidelines). The landing page links to `application.html`, which arrives in phase 3.
-- Next: pull request of `feature/website-landing` into `feature/public-website`, then phase 3 (registration form, T-16 onwards).
+- Phase 2 (Spanish landing page) complete: T-06 to T-14, T-38 (theme button) and T-15 (review at 375, 768 and 1280px, keyboard order and interface guidelines). Merged into `feature/public-website` (PR #6).
+- Phase 3 (Spanish registration form) started on `feature/website-form`: T-16 completed (`uis/website/application.html` with header, footer, heading and the notice for companies); T-17 to T-19 completed (the three fieldsets, the "Send" and "Clear" buttons; native validation blocks an invalid submission without JavaScript).
+- T-20 completed: error state (danger border, `.field-error` message with icon) and the hidden success panel with the briefing message.
+- T-21 completed: `uis/website/validation.js` with the message dictionary (es/en), `showError` / `clearError` and the `input`, `focusout` and `change` wiring.
+- T-22 completed: rules for full name, email and phone (20 cases checked, timing checked with real typing).
+- T-23 completed: rules for the selects, years of experience and availability.
+- T-24 completed: rules for LinkedIn, comments (live counter, negative above 500) and the data policy. Every field now has its rule.
+- Developer decision (2026-11-30): the form stays on one page, without steps or a review step; FRM-04 to FRM-07, T-27 and T-28 are withdrawn in the [plan documents](../docs/content/web/plans/plan.md).
+- T-25 completed: submission validates every field, focuses the first error with its label visible and shows the success message; the mobile header lost 12px of empty space that hid that label.
+- T-26 completed: "Clear" removes every error, resets the counter and the typed-in fields, and focuses the first field.
+- T-29 completed: keyboard walk (21 stops, visible focus), accessible names and descriptions, 320px reflow and 200% zoom on both pages, accessibility review skill (no high or medium findings; three low ones fixed) and a Windows Narrator test by the developer, which confirmed the error announcement pattern. Phase 3 (Spanish registration form) is complete, with landing page refinements made during the developer's review.
+- Next: pull request of `feature/website-form` into `feature/public-website`, then phase 4 (English version, T-30 onwards).
 
 ## Next
 

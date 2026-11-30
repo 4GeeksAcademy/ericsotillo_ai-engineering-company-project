@@ -47,10 +47,10 @@ The *order*: atomic tasks, each with one verifiable result. They implement [plan
 | T-22 | Validate full name, email and phone | VAL-01, VAL-02, VAL-03 |
 | T-23 | Validate the selects, years of experience and availability | VAL-04, VAL-05, VAL-06 |
 | T-24 | Validate LinkedIn, comments and the data policy | VAL-07, VAL-08, VAL-09 |
-| T-25 | Handle submission: block when invalid, focus the first error, show the success message | VAL-11, FRM-08 |
+| T-25 | Handle submission: set `novalidate`, validate every field, focus the first error with its label visible, show the success message | VAL-11, VAL-16, FRM-08, FRM-10 |
 | T-26 | Handle "Clear" | FRM-09 |
-| T-27 | Create `form-steps.js`: one group at a time, progress indicator, "Next" (blocked until the group is valid) and "Back" | FRM-04, FRM-05, FRM-06, FRM-10, VAL-16 |
-| T-28 | Add the review step with "Edit" actions and the confirmation | FRM-07, FRM-08 |
+| T-27 | Withdrawn (2026-11-30): single-page form, no steps or review (plan, section 3) | |
+| T-28 | Withdrawn (2026-11-30): single-page form, no steps or review (plan, section 3) | |
 | T-29 | Review the form with the keyboard, a screen reader and the accessibility review skill; fix the findings | A11Y-01, A11Y-04, VAL-10 |
 
 ## Phase 4 · English version (`feature/website-english`)
