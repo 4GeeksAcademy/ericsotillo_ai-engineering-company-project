@@ -156,6 +156,11 @@ export function clearError(name) {
   }
 }
 
+/** Field names in page order, each once (the four radios share one name). */
+function fieldNames() {
+  return [...new Set([...form.elements].map((control) => control.name).filter(Boolean))];
+}
+
 /** Bring the field's block into view below the sticky header, label included, and focus it. */
 function focusField(name) {
   containerOf(name).scrollIntoView({ block: "start" });
@@ -196,11 +201,21 @@ form.addEventListener("change", ({ target }) => {
 /** Submission (VAL-11, VAL-16): validate every field; stop at the first error or show the success message. */
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const names = new Set([...form.elements].map((control) => control.name).filter(Boolean));
-  const invalid = [...names].filter((name) => !validateField(name));
+  const invalid = fieldNames().filter((name) => !validateField(name));
   if (invalid.length) {
     focusField(invalid[0]);
   } else {
     showSuccess();
   }
+});
+
+/**
+ * "Limpiar" (FRM-09). The browser empties the fields right after this event, so the counter
+ * uses defaultValue, the value the field is about to get back.
+ */
+form.addEventListener("reset", () => {
+  fieldNames().forEach(clearError);
+  dirty.clear();
+  counter.textContent = messages.counter(form.elements.comments.defaultValue.length);
+  focusField("full-name");
 });

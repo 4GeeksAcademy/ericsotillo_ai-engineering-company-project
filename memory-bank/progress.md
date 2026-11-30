@@ -33,7 +33,8 @@ Last updated: 2026-11-30
 - T-24 completed: rules for LinkedIn, comments (live counter, negative above 500) and the data policy. Every field now has its rule.
 - Developer decision (2026-11-30): the form stays on one page, without steps or a review step; FRM-04 to FRM-07, T-27 and T-28 are withdrawn in the [plan documents](../docs/content/web/plans/plan.md).
 - T-25 completed: submission validates every field, focuses the first error with its label visible and shows the success message; the mobile header lost 12px of empty space that hid that label.
-- Next: T-26 ("Clear" resets errors and the counter, focus on the first field).
+- T-26 completed: "Clear" removes every error, resets the counter and the typed-in fields, and focuses the first field.
+- Next: T-29 (review the form with the keyboard, a screen reader and the accessibility review skill; also check both pages at 320px).
 
 ## Next
 
