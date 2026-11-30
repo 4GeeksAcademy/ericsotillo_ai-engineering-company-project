@@ -6,13 +6,16 @@
  */
 const root = document.documentElement;
 const button = document.getElementById("theme-toggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
 function isLight() {
   return root.dataset.theme === "light";
 }
 
-function updateButton() {
+/** Match the button label and the browser UI colour (theme-color) to the active theme. */
+function syncUi() {
   button.setAttribute("aria-label", isLight() ? button.dataset.labelDark : button.dataset.labelLight);
+  themeColor.content = getComputedStyle(root).getPropertyValue("--nx-bg").trim();
 }
 
 function saveTheme(theme) {
@@ -24,7 +27,7 @@ function saveTheme(theme) {
 }
 
 button.hidden = false;
-updateButton();
+syncUi();
 
 button.addEventListener("click", () => {
   if (isLight()) {
@@ -33,5 +36,5 @@ button.addEventListener("click", () => {
     root.dataset.theme = "light";
   }
   saveTheme(isLight() ? "light" : "dark");
-  updateButton();
+  syncUi();
 });
