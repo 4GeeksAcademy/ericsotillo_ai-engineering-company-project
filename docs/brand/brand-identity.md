@@ -127,6 +127,13 @@ Outline icons on a 24px grid, 1.75 stroke, rounded caps and joins, drawn in SVG,
 | [service-training.svg](icons/service-training.svg) | Corporate training: a presentation board with a rising line |
 | [contact-email.svg](icons/contact-email.svg) | Contact by email: an envelope |
 | [contact-phone.svg](icons/contact-phone.svg) | Contact by phone: a handset |
+| [sector-technology.svg](icons/sector-technology.svg) | Technology sector: a processor chip |
+| [sector-retail.svg](icons/sector-retail.svg) | Retail sector: a shopping bag |
+| [sector-finance.svg](icons/sector-finance.svg) | Financial services sector: a rising bar chart |
+| [flag-es.svg](icons/flag-es.svg) | Spain (Valencia office): simplified flag, no coat of arms |
+| [flag-us.svg](icons/flag-us.svg) | United States (Miami office): simplified flag, no stars |
+
+Flags are the only filled icons: they keep their real colours, with a thin outline so they stand out on both themes. They are drawn in SVG because Windows has no flag emoji (it shows the letters "ES" and "US").
 
 The favicon is the logo icon, [nexova-icon.svg](logo/nexova-icon.svg).
 
