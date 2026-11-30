@@ -1,0 +1,122 @@
+/**
+ * Talent form validation (spec, section 7). Messages are the briefing's, in the page language
+ * (I18N-02). Timing follows "late to warn, early to reward" (VAL-12 to VAL-15):
+ * - leaving a text field validates it, but only if the user typed in it (focusout);
+ * - changing a select, radio or checkbox validates it (change);
+ * - typing in a field that already shows an error validates it again (input).
+ * Empty required fields are reported only on "Next" and on submission (VAL-13, VAL-16).
+ */
+const MESSAGES = {
+  es: {
+    "full-name": "El nombre debe contener al menos nombre y apellido",
+    email: "Ingresa un email válido (ejemplo: nombre@empresa.com)",
+    phone: "El teléfono debe incluir código de país (ejemplo: +34 612 345 678)",
+    country: "Selecciona tu país de residencia",
+    "years-experience": "Los años de experiencia deben estar entre 0 y 50",
+    sector: "Selecciona el sector de tu interés",
+    "english-level": "Indica tu nivel de inglés",
+    availability: "Selecciona tu disponibilidad",
+    linkedin: "Si incluyes LinkedIn, debe ser una URL válida",
+    comments: (remaining) => `Los comentarios no pueden exceder 500 caracteres (quedan ${remaining})`,
+    "data-policy": "Debes aceptar la política de tratamiento de datos para continuar",
+  },
+  en: {
+    "full-name": "Name must contain at least first and last name",
+    email: "Enter a valid email (example: name@company.com)",
+    phone: "Phone must include country code (example: +34 612 345 678)",
+    country: "Select your country of residence",
+    "years-experience": "Years of experience must be between 0 and 50",
+    sector: "Select your sector of interest",
+    "english-level": "Indicate your English level",
+    availability: "Select your availability",
+    linkedin: "If you include LinkedIn, it must be a valid URL",
+    comments: (remaining) => `Comments cannot exceed 500 characters (${remaining} remaining)`,
+    "data-policy": "You must accept the data processing policy to continue",
+  },
+};
+
+const TEXT_TYPES = new Set(["text", "email", "tel", "number", "url", "textarea"]);
+const CHOICE_TYPES = new Set(["select-one", "radio", "checkbox"]);
+
+const messages = MESSAGES[document.documentElement.lang];
+const form = document.getElementById("registro");
+const dirty = new Set();
+
+/** Field rules (spec, section 7.2): each returns the error message, or "" when the value is valid. */
+const rules = {};
+
+/** Validate one field by name, show or clear its error, and tell whether it is valid. */
+export function validateField(name) {
+  const message = rules[name]?.() ?? "";
+  if (message) {
+    showError(name, message);
+  } else {
+    clearError(name);
+  }
+  return !message;
+}
+
+function controlsOf(name) {
+  return form.querySelectorAll(`[name="${name}"]`);
+}
+
+/** The block that holds the field: the radio group's fieldset, or the field's wrapper. */
+function containerOf(name) {
+  const control = controlsOf(name)[0];
+  return control.type === "radio" ? control.closest("fieldset") : control.closest("div");
+}
+
+/** Add or remove one id in aria-describedby, keeping the others (such as a format hint). */
+function setDescribedBy(control, id, present) {
+  const ids = new Set(control.getAttribute("aria-describedby")?.split(" ").filter(Boolean));
+  if (present) {
+    ids.add(id);
+  } else {
+    ids.delete(id);
+  }
+  if (ids.size) {
+    control.setAttribute("aria-describedby", [...ids].join(" "));
+  } else {
+    control.removeAttribute("aria-describedby");
+  }
+}
+
+/** Show the message under the field and mark its controls as invalid (VAL-10). */
+export function showError(name, message) {
+  const id = `${name}-error`;
+  let error = document.getElementById(id);
+  if (!error) {
+    error = document.createElement("p");
+    error.id = id;
+    error.className = "field-error";
+    containerOf(name).append(error);
+  }
+  error.textContent = message;
+  for (const control of controlsOf(name)) {
+    control.setAttribute("aria-invalid", "true");
+    setDescribedBy(control, id, true);
+  }
+}
+
+/** Remove the message and the invalid state (VAL-10). */
+export function clearError(name) {
+  const id = `${name}-error`;
+  document.getElementById(id)?.remove();
+  for (const control of controlsOf(name)) {
+    control.removeAttribute("aria-invalid");
+    setDescribedBy(control, id, false);
+  }
+}
+
+form.addEventListener("input", ({ target }) => {
+  dirty.add(target.name);
+  if (target.getAttribute("aria-invalid") === "true") validateField(target.name);
+});
+
+form.addEventListener("focusout", ({ target }) => {
+  if (TEXT_TYPES.has(target.type) && dirty.has(target.name)) validateField(target.name);
+});
+
+form.addEventListener("change", ({ target }) => {
+  if (CHOICE_TYPES.has(target.type)) validateField(target.name);
+});
