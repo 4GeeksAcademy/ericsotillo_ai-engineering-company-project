@@ -24,7 +24,7 @@ Out of scope:
 
 - **INV-01** Every visible text that the briefing defines appears literally (headline, subheadline, section texts, contact data, footer, field labels, options, error, success and notice messages).
 - **INV-02** All styling comes from Tailwind CSS utility classes compiled into `css/styles.css`; no inline `style` attributes, no `<style>` blocks and no hand-written CSS (CSS: Cascading Style Sheets) beyond Tailwind configuration.
-- **INV-03** Each Spanish page and its English twin have the same structure, the same `id` attributes and the same form field `name` and option values.
+- **INV-03** Each Spanish page and its English twin have the same structure (the same tags in the same order), the same `id` attributes except the four navigation anchors of LND-03, and the same form field `name` and option values.
 - **INV-04** The site works from the repository root with `npx http-server uis/website -p 3000 -a 0.0.0.0`, without a build step.
 - **INV-05** No personal data entered in the form leaves the page or is written to browser storage. The only stored value is the theme preference (`dark` or `light`).
 
