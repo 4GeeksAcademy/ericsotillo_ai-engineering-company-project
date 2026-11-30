@@ -63,7 +63,7 @@
       <form id="registro" method="post" class="mt-10 space-y-6">
         <p class="text-sm text-fg-muted">Los campos marcados con <span class="text-accent">*</span> son obligatorios.</p>
 
-        <fieldset class="rounded-[1.375rem] border border-line bg-elevated p-6 md:p-8">
+        <fieldset class="rounded-[1.375rem] border border-line bg-elevated p-5 sm:p-6 md:p-8">
           <legend class="float-left w-full text-xl font-semibold tracking-tight">Datos de contacto</legend>
           <div class="clear-both grid gap-5 pt-6 sm:grid-cols-2">
             <div class="sm:col-span-2">
@@ -81,7 +81,7 @@
             </div>
             <div class="sm:col-span-2">
               <label for="country" class="block text-sm font-medium text-fg-soft">País de residencia <span class="text-accent" aria-hidden="true">*</span></label>
-              <select id="country" name="country" autocomplete="country" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg sm:w-1/2">
+              <select id="country" name="country" autocomplete="country" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface select-chevron py-3 pl-4 pr-10 text-fg sm:w-1/2">
                 <option value="">Selecciona una opción</option>
                 <option value="ES">España</option>
                 <option value="US">Estados Unidos</option>
@@ -91,7 +91,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="rounded-[1.375rem] border border-line bg-elevated p-6 md:p-8">
+        <fieldset class="rounded-[1.375rem] border border-line bg-elevated p-5 sm:p-6 md:p-8">
           <legend class="float-left w-full text-xl font-semibold tracking-tight">Experiencia profesional</legend>
           <div class="clear-both grid gap-5 pt-6 sm:grid-cols-2">
             <div>
@@ -100,7 +100,7 @@
             </div>
             <div>
               <label for="sector" class="block text-sm font-medium text-fg-soft">Sector de interés <span class="text-accent" aria-hidden="true">*</span></label>
-              <select id="sector" name="sector" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+              <select id="sector" name="sector" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface select-chevron py-3 pl-4 pr-10 text-fg">
                 <option value="">Selecciona una opción</option>
                 <option value="technology">Tecnología</option>
                 <option value="retail">Retail</option>
@@ -111,7 +111,7 @@
             </div>
             <div>
               <label for="english-level" class="block text-sm font-medium text-fg-soft">Nivel de inglés <span class="text-accent" aria-hidden="true">*</span></label>
-              <select id="english-level" name="english-level" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-3 text-fg">
+              <select id="english-level" name="english-level" required class="mt-2 block min-h-12 w-full rounded-xl border border-control bg-surface select-chevron py-3 pl-4 pr-10 text-fg">
                 <option value="">Selecciona una opción</option>
                 <option value="basic">Básico</option>
                 <option value="intermediate">Intermedio</option>
